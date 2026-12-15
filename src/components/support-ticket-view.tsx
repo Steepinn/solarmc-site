@@ -96,7 +96,7 @@ export function SupportTicketView({
   }, [ticket.id, ticket.status]);
 
   async function sendReply() {
-    if (!reply.trim() || cooldown > 0) return;
+    if (loading || !reply.trim() || cooldown > 0) return;
     setLoading(true);
     setError("");
     const res = await fetch(`/api/support/${ticket.id}`, {
@@ -318,6 +318,11 @@ export function SupportTicketView({
                 rows={2}
                 value={reply}
                 onChange={(e) => setReply(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+                  e.preventDefault();
+                  if (!e.repeat) void sendReply();
+                }}
                 aria-label={isStaff ? "Ответ игроку" : "Сообщение"}
                 placeholder={isStaff ? "Ответ игроку..." : "Написать сообщение..."}
                 className="input-field w-full resize-y"
