@@ -278,20 +278,24 @@ export function SupportTicketView({
 
         {ticket.status !== "closed" ? (
           <div className="shrink-0 space-y-2.5 border-t border-border bg-card/80 px-3 py-3 sm:px-5">
-            <textarea
-              rows={2}
-              value={reply}
-              onChange={(e) => setReply(e.target.value)}
-              placeholder={isStaff ? "Ответ игроку..." : "Написать сообщение..."}
-              className="input-field w-full resize-none"
-            />
-            <textarea
-              rows={1}
-              value={replyEvidence}
-              onChange={(e) => setReplyEvidence(e.target.value)}
-              placeholder="Ссылки на доказательства (по желанию)"
-              className="input-field w-full resize-none font-mono text-sm"
-            />
+            <div className="support-reply-fields grid items-start gap-2 md:grid-cols-[2fr_1fr]">
+              <textarea
+                rows={2}
+                value={reply}
+                onChange={(e) => setReply(e.target.value)}
+                aria-label={isStaff ? "Ответ игроку" : "Сообщение"}
+                placeholder={isStaff ? "Ответ игроку..." : "Написать сообщение..."}
+                className="input-field w-full resize-y"
+              />
+              <textarea
+                rows={1}
+                value={replyEvidence}
+                onChange={(e) => setReplyEvidence(e.target.value)}
+                aria-label="Ссылки на доказательства"
+                placeholder="Ссылки на доказательства (по желанию)"
+                className="input-field w-full resize-y text-sm"
+              />
+            </div>
             {error ? <p className="text-sm text-red-400">{error}</p> : null}
             {!isStaff && cooldownSec > 0 ? (
               <p className="text-xs text-amber-300">

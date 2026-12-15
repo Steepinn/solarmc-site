@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Check } from "lucide-react";
 import { EVIDENCE_HINT } from "@/lib/support-evidence";
 import { supportCategoryLabels } from "@/lib/support-labels";
 import type { SupportTicketCategory } from "@/lib/types";
@@ -88,141 +89,151 @@ export function SupportTicketForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4">
-      <label className="block">
-        <span className="text-sm font-medium">Категория</span>
-        <select
-          value={category}
-          onChange={(e) => setCategory(e.target.value as SupportTicketCategory)}
-          className="input-field mt-1.5 w-full"
-        >
-          {categories.map(([key, label]) => (
-            <option key={key} value={key}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="block">
-        <span className="text-sm font-medium">Тема</span>
-        <input
-          required
-          maxLength={120}
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          placeholder={
-            isReport ? "Жалоба на игрока …" : "Кратко: что случилось"
-          }
-          className="input-field mt-1.5 w-full"
-        />
-      </label>
-
-      {isReport ? (
-        <div className="space-y-4 rounded-xl border border-amber-500/25 bg-amber-500/5 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
-            Жалоба — заполни обязательно
-          </p>
-
-          <label className="block">
-            <span className="text-sm font-medium">Ник нарушителя</span>
-            <input
-              required
-              maxLength={32}
-              value={reportedPlayer}
-              onChange={(e) => setReportedPlayer(e.target.value)}
-              placeholder="Steve"
-              className="input-field mt-1.5 w-full"
-            />
-          </label>
-
-          <label className="block">
-            <span className="text-sm font-medium">Пункт правил</span>
-            <input
-              required
-              maxLength={80}
-              value={rulePoint}
-              onChange={(e) => setRulePoint(e.target.value)}
-              placeholder="Например: 3.1 / читы / гриферство"
-              className="input-field mt-1.5 w-full"
-            />
-            <span className="mt-1 block text-xs text-muted-foreground">
-              Смотри{" "}
-              <Link
-                href="/docs/informaciya/rules"
-                className="text-solar-gold hover:underline"
-                target="_blank"
-              >
-                правила проекта
-              </Link>
-            </span>
-          </label>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="block">
-              <span className="text-sm font-medium">Дата нарушения</span>
-              <input
-                required
-                type="date"
-                value={incidentDate}
-                onChange={(e) => setIncidentDate(e.target.value)}
-                className="input-field mt-1.5 w-full"
-              />
-            </label>
-            <label className="block">
-              <span className="text-sm font-medium">Время нарушения</span>
-              <input
-                required
-                type="time"
-                value={incidentTime}
-                onChange={(e) => setIncidentTime(e.target.value)}
-                className="input-field mt-1.5 w-full"
-              />
-            </label>
+    <form onSubmit={submit} className="flex min-h-0 flex-col">
+      <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
+        <fieldset className="min-w-0">
+          <legend className="mb-2 text-sm font-medium">Категория</legend>
+          <div className="grid grid-cols-2 gap-2">
+            {categories.map(([key, label]) => (
+              <label key={key} className="relative">
+                <input
+                  type="radio"
+                  name="category"
+                  value={key}
+                  checked={category === key}
+                  onChange={() => setCategory(key)}
+                  className="peer sr-only"
+                />
+                <span className="flex h-full min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm text-muted-foreground hover:bg-accent peer-checked:border-primary/60 peer-checked:bg-primary/10 peer-checked:text-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary">
+                  {category === key && <Check className="size-4 shrink-0" aria-hidden />}
+                  {label}
+                </span>
+              </label>
+            ))}
           </div>
-        </div>
-      ) : null}
+        </fieldset>
 
-      <label className="block">
-        <span className="text-sm font-medium">Описание</span>
-        <textarea
-          required
-          rows={4}
-          maxLength={4000}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          placeholder={
-            isReport
-              ? "Что именно сделал нарушитель, где (координаты/город), детали"
-              : "Ник, что произошло, детали"
-          }
-          className="input-field mt-1.5 w-full resize-y"
-        />
-      </label>
+        <label className="block">
+          <span className="text-sm font-medium">Тема</span>
+          <input
+            required
+            maxLength={120}
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            placeholder={
+              isReport ? "Жалоба на игрока …" : "Кратко: что случилось"
+            }
+            className="input-field mt-1.5 w-full"
+          />
+        </label>
 
-      <label className="block">
-        <span className="text-sm font-medium">
-          Доказательства (ссылки)
-          {isReport ? " *" : needsEvidenceHint(category) ? " — желательно" : ""}
-        </span>
-        <textarea
-          required={isReport}
-          rows={3}
-          value={evidence}
-          onChange={(e) => setEvidence(e.target.value)}
-          placeholder={"https://imgur.com/...\nhttps://youtu.be/..."}
-          className="input-field mt-1.5 w-full resize-y font-mono text-sm"
-        />
-        <span className="mt-1 block text-xs text-muted-foreground">
-          Одна ссылка на строку. Разрешено: {EVIDENCE_HINT}
-        </span>
-      </label>
+        {isReport ? (
+          <div className="space-y-4 rounded-xl border border-amber-500/25 bg-amber-500/5 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
+              Жалоба — заполни обязательно
+            </p>
 
-      {error ? <p className="text-sm text-red-400">{error}</p> : null}
+            <label className="block">
+              <span className="text-sm font-medium">Ник нарушителя</span>
+              <input
+                required
+                maxLength={32}
+                value={reportedPlayer}
+                onChange={(e) => setReportedPlayer(e.target.value)}
+                placeholder="Steve"
+                className="input-field mt-1.5 w-full"
+              />
+            </label>
 
-      <button type="submit" disabled={loading} className="btn-primary w-full">
-        {loading ? "Отправка..." : "Создать тикет"}
-      </button>
+            <label className="block">
+              <span className="text-sm font-medium">Пункт правил</span>
+              <input
+                required
+                maxLength={80}
+                value={rulePoint}
+                onChange={(e) => setRulePoint(e.target.value)}
+                placeholder="Например: 3.1 / читы / гриферство"
+                className="input-field mt-1.5 w-full"
+              />
+              <span className="mt-1 block text-xs text-muted-foreground">
+                Смотри{" "}
+                <Link
+                  href="/docs/informaciya/rules"
+                  className="text-solar-gold hover:underline"
+                  target="_blank"
+                >
+                  правила проекта
+                </Link>
+              </span>
+            </label>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-sm font-medium">Дата нарушения</span>
+                <input
+                  required
+                  type="date"
+                  value={incidentDate}
+                  onChange={(e) => setIncidentDate(e.target.value)}
+                  className="input-field mt-1.5 w-full"
+                />
+              </label>
+              <label className="block">
+                <span className="text-sm font-medium">Время нарушения</span>
+                <input
+                  required
+                  type="time"
+                  value={incidentTime}
+                  onChange={(e) => setIncidentTime(e.target.value)}
+                  className="input-field mt-1.5 w-full"
+                />
+              </label>
+            </div>
+          </div>
+        ) : null}
+
+        <label className="block">
+          <span className="text-sm font-medium">Описание</span>
+          <textarea
+            required
+            rows={4}
+            maxLength={4000}
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            placeholder={
+              isReport
+                ? "Что именно сделал нарушитель, где (координаты/город), детали"
+                : "Ник, что произошло, детали"
+            }
+            className="input-field mt-1.5 w-full resize-y"
+          />
+        </label>
+
+        <label className="block">
+          <span className="text-sm font-medium">
+            Доказательства (ссылки)
+            {isReport ? " *" : needsEvidenceHint(category) ? " — желательно" : ""}
+          </span>
+          <textarea
+            required={isReport}
+            rows={3}
+            value={evidence}
+            onChange={(e) => setEvidence(e.target.value)}
+            placeholder={"https://imgur.com/...\nhttps://youtu.be/..."}
+            className="input-field mt-1.5 w-full resize-y font-mono text-sm"
+          />
+          <span className="mt-1 block text-xs text-muted-foreground">
+            Одна ссылка на строку. Разрешено: {EVIDENCE_HINT}
+          </span>
+        </label>
+
+      </div>
+      <div className="shrink-0 space-y-2 border-t border-border px-4 py-3 sm:px-6">
+        {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+        <button type="submit" disabled={loading} className="btn-primary w-full sm:w-auto">
+          {loading ? "Отправка..." : "Создать тикет"}
+        </button>
+      </div>
     </form>
   );
 }

@@ -32,9 +32,17 @@ export function AchievementsShowcase({
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelected(null);
+        setOpen(false);
+      }
+    }
     document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
@@ -187,7 +195,7 @@ export function AchievementsShowcase({
         </div>
 
         {preview.length ? (
-          <div className="mt-4 grid grid-cols-6 gap-1.5 sm:grid-cols-8 md:grid-cols-12">
+          <div className={cn("mt-4 grid grid-cols-6 gap-1.5", !compact && "sm:grid-cols-8 md:grid-cols-12")}>
             {preview.map((a) => (
               <span
                 key={a.id}

@@ -1812,24 +1812,38 @@ html.menu-open header#nd-nav {
 .support-compose {
   position: fixed;
   inset: 0;
-  z-index: 120;
-  display: grid;
-  place-items: center;
-  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
-    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  width: min(36rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.35);
 }
 
-.support-compose__backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  background: rgb(8 6 2 / 0.7);
-  cursor: pointer;
+.support-compose::backdrop {
+  background: rgb(8 6 2 / 0.65);
+  backdrop-filter: blur(4px);
 }
 
 .support-compose__card {
-  max-height: min(90dvh, 720px);
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: min(50rem, calc(100dvh - 2rem));
+}
+
+.support-compose__card > header {
+  flex-shrink: 0;
+}
+
+.support-reply-fields textarea.input-field {
+  min-height: 44px;
+  max-height: 12rem;
+  padding: 10px 12px;
+  line-height: 1.375rem;
 }
 
 /* —— Custom page scroll rail (wheel-free scrolling) —— */
