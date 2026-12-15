@@ -82,7 +82,9 @@ export function ApplicationForm() {
         const errors: Record<string, string> = {
           unauthorized: "Войди через Discord",
           pending_exists: "У тебя уже есть заявка на рассмотрении",
-          cooldown: "Можно подать новую заявку через 24 часа",
+          cooldown: typeof data.availableAt === "number"
+            ? "Можно подать новую заявку " + new Date(data.availableAt).toLocaleString("ru-RU")
+            : "Кулдаун ещё действует. Попробуй позже.",
           already_whitelisted: "У тебя уже есть проходка",
           agreement_required: "Нужно подтвердить правила и возраст",
           age_min_14: "Минимальный возраст — 14 лет",

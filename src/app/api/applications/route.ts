@@ -1,3 +1,5 @@
+import { getApplicationCooldownReset } from "@/lib/application-cooldown";
+import { botConfig } from "@/lib/bot-config";
 import { syncDiscordIntake } from "@/lib/discord-intake";
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -46,10 +48,11 @@ export async function POST(req: NextRequest) {
 
   const last = await getLatestUserApplication(session.discordId);
   if (last) {
-    const hoursSince =
-      (Date.now() - new Date(last.createdAt).getTime()) / (1000 * 60 * 60);
-    if (hoursSince < 24) {
-      return NextResponse.json({ error: "cooldown" }, { status: 429 });
+    const submittedAt = Date.parse(last.createdAt);
+    const resetAt = await getApplicationCooldownReset(session.discordId);
+    const availableAt = submittedAt + (botConfig.applications.cooldown_hours ?? 24) * 3_600_000;
+    if (submittedAt >= resetAt && availableAt > Date.now()) {
+      return NextResponse.json({ error: "cooldown", availableAt }, { status: 429 });
     }
   }
 

@@ -1,3 +1,4 @@
+import { isDiscordId, resetApplicationCooldown } from "@/lib/application-cooldown";
 import { syncDiscordIntake } from "@/lib/discord-intake";
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -32,6 +33,11 @@ export async function POST(req: NextRequest) {
     ? String(body.applicationId).trim()
     : "";
   const discordId = body.discordId ? String(body.discordId).trim() : "";
+
+  if (action === "reset_cooldown" && isDiscordId(discordId)) {
+    await resetApplicationCooldown(discordId);
+    return NextResponse.json({ ok: true });
+  }
 
   if (!["approve", "reject"].includes(action)) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });

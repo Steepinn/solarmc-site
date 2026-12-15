@@ -50,6 +50,19 @@ export function AdminApplications({ initialApps }: { initialApps: Application[] 
     }
   }
 
+  async function resetCooldown(discordId: string) {
+    try {
+      const response = await fetch("/api/admin/application-cooldown", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ discordId }),
+      });
+      setMessage(response.ok ? "Кулдаун на сайте сброшен" : "Сброс доступен администратору.");
+    } catch {
+      setMessage("Не удалось сбросить кулдаун. Попробуй ещё раз.");
+    }
+  }
+
   async function review(id: string, status: "approved" | "rejected") {
     let rejectReason: string | undefined;
     if (status === "rejected") {
@@ -209,6 +222,9 @@ export function AdminApplications({ initialApps }: { initialApps: Application[] 
               <Field label="Откуда узнал" value={selected.source} className="sm:col-span-2" />
             </dl>
 
+            {selected.status === "rejected" && (
+              <button type="button" className="btn-secondary" onClick={() => resetCooldown(selected.discordId)}>Сбросить кулдаун на сайте</button>
+            )}
             {selected.rejectReason ? (
               <p className="mt-4 rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-400">
                 Причина отказа: {selected.rejectReason}
