@@ -1,3 +1,4 @@
+import { closeApplicationDiscordChannel } from "@/lib/application-bridge";
 import { NextRequest, NextResponse } from "next/server";
 import {
   addApplicationMessage,
@@ -151,6 +152,14 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
 
+  const nextStatus = status === "approved" ? "approved" : "rejected";
+  if (app.status === nextStatus) {
+    const channelClosed = await closeApplicationDiscordChannel(app);
+    return NextResponse.json({ application: app, channelClosed });
+  }
+
+  if (app.status === "pending") await syncApplicationFromDiscord(app);
+
   if (status === "approved") {
     await grantPlayerPass(app.discordId);
     const updated = await updateApplicationStatus(id, "approved", session.username);
@@ -159,7 +168,8 @@ export async function PATCH(req: NextRequest, { params }: Params) {
       approved: true,
       mcNick: app.mcNick,
     });
-    return NextResponse.json({ application: updated });
+    const channelClosed = await closeApplicationDiscordChannel(app);
+    return NextResponse.json({ application: updated, channelClosed });
   }
 
   await revokePlayerPass(app.discordId);
@@ -179,5 +189,6 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     reason: rejectReason,
   });
 
-  return NextResponse.json({ application: updated });
+  const channelClosed = await closeApplicationDiscordChannel(app);
+  return NextResponse.json({ application: updated, channelClosed });
 }

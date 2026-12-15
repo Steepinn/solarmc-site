@@ -81,8 +81,11 @@ export function AdminApplications({ initialApps }: { initialApps: Application[] 
       return;
     }
 
+    const result = await res.json();
     setMessage(
-      status === "approved"
+      result.channelClosed === false
+        ? "Решение сохранено. Канал Discord остался открыт. Закрой его из карточки заявки."
+        : status === "approved"
         ? "Заявка одобрена, роль Player выдана в Discord"
         : "Заявка отклонена, роль Player снята в Discord",
     );
@@ -102,6 +105,20 @@ export function AdminApplications({ initialApps }: { initialApps: Application[] 
 
     const nextPending = apps.find((a) => a.id !== id && a.status === "pending");
     setSelectedId(nextPending?.id ?? null);
+  }
+
+  async function retryClose(app: Application) {
+    try {
+      const response = await fetch(`/api/applications/${app.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: app.status }),
+      });
+      const data = await response.json();
+      setMessage(response.ok && data.channelClosed ? "Канал Discord закрыт" : "Не удалось закрыть канал Discord.");
+    } catch {
+      setMessage("Не удалось закрыть канал Discord.");
+    }
   }
 
   return (
@@ -222,6 +239,9 @@ export function AdminApplications({ initialApps }: { initialApps: Application[] 
               <Field label="Откуда узнал" value={selected.source} className="sm:col-span-2" />
             </dl>
 
+            {selected.status !== "pending" && selected.discordChannelId && (
+              <button type="button" className="btn-secondary" onClick={() => retryClose(selected)}>Закрыть канал в Discord</button>
+            )}
             {selected.status === "rejected" && (
               <button type="button" className="btn-secondary" onClick={() => resetCooldown(selected.discordId)}>Сбросить кулдаун на сайте</button>
             )}

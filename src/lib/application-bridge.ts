@@ -1,4 +1,5 @@
 import {
+  deleteSupportChannel,
   fetchSupportChannelMessages,
   postSupportChannelMessage,
 } from "@/lib/discord-bot";
@@ -90,5 +91,14 @@ export async function mirrorApplicationMessageToDiscord(
   );
   if (discordMessageId) {
     await attachApplicationDiscordMessageId(app.id, messageId, discordMessageId);
+  }
+}
+
+export async function closeApplicationDiscordChannel(app: Application): Promise<boolean> {
+  if (!app.discordChannelId) return true;
+  try {
+    return await deleteSupportChannel(app.discordChannelId);
+  } catch {
+    return false;
   }
 }
