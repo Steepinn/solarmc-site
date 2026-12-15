@@ -4,6 +4,9 @@
 services:
   - type: web
     name: solarmc
+    domains:
+      - solarmc.ink
+      - www.solarmc.ink
     runtime: node
     plan: free
     # devDependencies нужны для next.config.ts, Tailwind и eslint при build
