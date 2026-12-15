@@ -1,3 +1,4 @@
+import { syncDiscordIntake } from "@/lib/discord-intake";
 import { redirect } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { AdminDashboard } from "@/components/admin-dashboard";
@@ -12,6 +13,7 @@ export default async function AdminPage() {
   if (!session) redirect("/auth/discord");
   if (!session.isAdmin) redirect("/profile");
 
+  await syncDiscordIntake();
   const [apps, support] = await Promise.all([
     getPassApplications(),
     getSupportTickets(),

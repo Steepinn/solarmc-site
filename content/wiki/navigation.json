@@ -36,8 +36,8 @@
     "title": "Обновления Solar",
     "items": [
       {
-        "title": "Актуальная сборка",
-        "href": "/docs/mods/server-build"
+        "title": "Рецепты сборки",
+        "href": "/docs/mods/recipes"
       },
       {
         "title": "Меню Solar и репутация",

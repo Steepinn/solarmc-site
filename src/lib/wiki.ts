@@ -9,7 +9,7 @@ export type WikiNavSection = {
 };
 
 export function isStaffWikiPath(pathname: string) {
-  return pathname === "/docs/admin" || pathname.startsWith("/docs/admin/");
+  return pathname === "/docs/mods/server-build" || pathname === "/docs/admin" || pathname.startsWith("/docs/admin/");
 }
 
 export function filterWikiNavigation(

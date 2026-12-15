@@ -59,6 +59,6 @@ services:
       - key: NEXT_PUBLIC_MAP_URL
         value: http://26.13.227.132:8100
       - key: MINECRAFT_SERVER_IP
-        value: "26.13.227.132"
+        value: "26.224.237.196"
       - key: MINECRAFT_SERVER_PORT
         value: "25813"

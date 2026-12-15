@@ -76,7 +76,7 @@ export function playUiSound(kind: SoundKind) {
       if (audio.state === "suspended") await audio.resume();
       if (!soundsEnabled()) return;
       switch (kind) {
-        case "click": pop(230, 0.11); break;
+        case "click": pop(440, 0.065, 0.045); break;
         case "hover": pop(185, 0.025, 0.055); break;
         case "success": pop(260, 0.09); pop(320, 0.065, 0.095, 0.1); break;
         case "whoosh": pop(170, 0.045, 0.12); break;

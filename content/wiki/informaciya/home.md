@@ -60,4 +60,3 @@
 - [Отдых и восстановление здоровья](/docs/mods/solar-rest)
 - [Новые зачарования](/docs/mods/incantationem)
 - [Мир, животные и новые взаимодействия](/docs/mods/world-additions)
-- [Полный состав серверной сборки и изменения](/docs/mods/server-build)

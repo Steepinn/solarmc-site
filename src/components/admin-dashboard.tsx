@@ -487,7 +487,8 @@ function OverviewPanel({
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { href: "/admin/wiki", label: "Редактор вики" },
-            { href: "/cities", label: "Города" },
+            { href: "/admin/cities", label: "Управление городами" },
+            { href: "/admin/online", label: "Онлайн на сайте" },
             { href: "/applications", label: "Лента заявок" },
             { href: "/map", label: "Карта" },
             { href: "/status", label: "Статус публичный" },

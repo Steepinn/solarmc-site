@@ -14,8 +14,8 @@ const stories = [
 export function HeroSection() {
   return <section className="orbit-hero" aria-labelledby="orbit-title">
     <Image
-      src="/gallery/solar-campfire-hero.webp"
-      alt="Уютный вечер у костра в блочном мире Minecraft"
+      src="/gallery/solar-flight.jpg"
+      alt="Панорама мира SolarMC"
       fill
       priority
       unoptimized

@@ -1,3 +1,4 @@
+import { syncDiscordIntake } from "@/lib/discord-intake";
 import Link from "next/link";
 import { ContentCard, PageShell } from "@/components/page-shell";
 import { SupportPanel } from "@/components/support-panel";
@@ -9,6 +10,7 @@ export const metadata = { title: "Техподдержка" };
 
 export default async function SupportPage() {
   const session = await getEnrichedSession();
+  await syncDiscordIntake();
   const tickets = session
     ? await getUserSupportTickets(session.discordId)
     : [];

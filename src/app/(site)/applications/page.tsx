@@ -1,3 +1,4 @@
+import { syncDiscordIntake } from "@/lib/discord-intake";
 import Link from "next/link";
 import { ApplicationFeed } from "@/components/application-feed";
 import { ApplicationForm } from "@/components/application-form";
@@ -13,7 +14,18 @@ type Props = { searchParams: Promise<{ sent?: string }> };
 export default async function ApplicationsPage({ searchParams }: Props) {
   const session = await getEnrichedSession();
   const { sent } = await searchParams;
+  await syncDiscordIntake();
   const latest = session ? await getLatestUserApplication(session.discordId) : null;
+
+  if (session?.hasWhitelist) return (
+    <PageShell title="Проходка активна" description="У тебя есть доступ к SolarMC.">
+      <ContentCard className="flex flex-wrap gap-3">
+        <Link className="btn-primary" href="/launcher">Скачать лаунчер</Link>
+        <Link className="btn-secondary" href="/docs/guides/how-to-start">Как начать играть</Link>
+        <Link className="btn-secondary" href="/status">Статус сервера</Link>
+      </ContentCard>
+    </PageShell>
+  );
 
   return (
     <PageShell
