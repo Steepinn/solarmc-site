@@ -611,7 +611,7 @@ function ToolsPanel() {
             </Link>
           </li>
           <li>
-            <Link href="/cities" className="text-solar-gold hover:underline">
+            <Link href="/admin/cities" className="text-solar-gold hover:underline">
               Управление городами
             </Link>
           </li>

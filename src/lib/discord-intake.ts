@@ -4,9 +4,19 @@ import { getApplications, upsertApplications } from "./db";
 import { createSupportTicket, getSupportTickets } from "./support-db";
 
 type Channel = { id: string; parent_id?: string; name: string; topic?: string };
+type Component = { type: number; content?: string; components?: Component[]; accessory?: Component };
+
+function cardText(components: Component[]): string[] {
+  return components.flatMap((component) => [
+    ...(component.type === 10 && component.content ? [component.content] : []),
+    ...cardText(component.components ?? []),
+  ]);
+}
+
 type Message = {
   author: { id: string };
   timestamp: string;
+  components?: Component[];
   embeds: { title?: string; fields?: { name: string; value: string }[] }[];
 };
 
@@ -41,8 +51,13 @@ async function importChannels() {
 
     const message = await discordFetch<Message>(`/channels/${channel.id}/messages/${messageId}`);
     const embed = message?.embeds[0];
-    if (message?.author.id !== bot.id || !embed?.title) continue;
-    const fields = embed.fields ?? [];
+    if (!message || message.author.id !== bot.id) continue;
+    const text = cardText(message.components ?? []);
+    const titleIndex = text.findIndex((line) => /^#{1,3}\s/.test(line));
+    const title = embed?.title || text[titleIndex]?.replace(/^#{1,3}\s+/, "");
+    if (!title) continue;
+    const details = text.filter((_, index) => index !== titleIndex).join("\n\n");
+    const fields = embed?.fields ?? [...details.matchAll(/\*\*([^*\n]+)\*\*[: ]*\s*([^\n]+)/g)].map((match) => ({name: match[1], value: match[2].trim()}));
     const field = (name: string) => fields.find((entry) => entry.name.toLowerCase().includes(name))?.value ?? "";
     const mcNick = field("ник minecraft").trim();
     const username = field("discord").replace(/<@!?\d+>/g, "").trim() || mcNick || "Игрок";
@@ -53,11 +68,12 @@ async function importChannels() {
         discordUsername: username,
         discordChannelId: channel.id,
         mcNick,
-        category: /жалоб/i.test(embed.title) ? "report" : "other",
-        subject: embed.title,
-        body: fields.map(({ name, value }) => `${name}\n${value}`).join("\n\n") || embed.title,
+        category: /жалоб/i.test(title) ? "report" : "other",
+        subject: title,
+        body: details || fields.map(({ name, value }) => `${name}\n${value}`).join("\n\n") || title,
+        reportedPlayer: field("на кого") || field("нарушител") || undefined,
       });
-    } else if (embed.title.includes("Заявка на проходку") && mcNick) {
+    } else if (title.includes("Заявка на проходку") && mcNick) {
       await upsertApplications([{
         id: `discord-${channel.id}`,
         kind: "pass",

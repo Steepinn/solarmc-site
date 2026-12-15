@@ -18,7 +18,8 @@ export default async function CitiesPage() {
     >
       {session?.isAdmin ? (
         <ContentCard className="mb-6">
-          <h2 className="text-lg font-semibold">Добавить город</h2>
+          <Link href="/admin/cities" className="btn-primary inline-flex">Управление городами</Link>
+          <h2 className="mt-4 text-lg font-semibold">Добавить город</h2>
           <div className="mt-4">
             <CityAdminForm />
           </div>
