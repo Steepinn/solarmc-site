@@ -13,7 +13,14 @@ const stories = [
 
 export function HeroSection() {
   return <section className="orbit-hero" aria-labelledby="orbit-title">
-    <Image src="/gallery/solar-campfire-ai.png" alt="Уютный вечер у костра в блочном мире Minecraft" fill priority sizes="100vw" className="orbit-cover" />
+    <Image
+      src="/gallery/solar-campfire-hero.webp"
+      alt="Уютный вечер у костра в блочном мире Minecraft"
+      fill
+      priority
+      unoptimized
+      className="orbit-cover"
+    />
     <div className="orbit-shade" />
     <div className="orbit-hero-copy"><p className="orbit-eyebrow"><span /> ПРИВАТНЫЙ MINECRAFT-СЕРВЕР · СЕЗОН 03</p><h1 id="orbit-title">Здесь начинается<br />твоя <em>история.</em></h1><p className="orbit-lead">Один мир. Свои люди. Тысячи идей.<br />Место, где хочется остаться после первого «привет».</p><div className="orbit-actions"><Link href="/applications" className="orbit-btn">Хочу к вам <ArrowUpRight size={19} /></Link><a href="#world" className="orbit-btn orbit-btn-clear">Познакомиться с миром <ArrowDown size={17} /></a></div><p className="orbit-small"><ShieldCheck size={15} /> Вход по заявке <span> / </span> Minecraft 1.21.1</p></div>
     <div className="orbit-hero-bottom"><span>НЕ ПРОСТО БЛОКИ. МЕСТО, ГДЕ ТЫ ДОМА.</span><a href="#world" aria-label="Перейти к описанию мира"><ArrowDown size={19} /></a><span>SOLARMC — EST. TOGETHER</span></div>
