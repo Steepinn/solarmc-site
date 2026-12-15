@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getEnrichedSession, fetchGuildMemberByBot } from "@/lib/auth";
-import { canJudge, saveCase, type CourtCase } from "@/lib/courts";
+import { canJudge, canModerateCourt, saveCase, type CourtCase } from "@/lib/courts";
 import { sendDiscordDm } from "@/lib/discord-bot";
 import { createNotification } from "@/lib/notifications-db";
 import { getSiteUserBySlug } from "@/lib/site-users";
@@ -52,19 +52,26 @@ async function notify(item: CourtCase, title: string, description: string) {
 
 export async function manageCase(id: string, form: FormData) {
   const user = await getEnrichedSession();
-  if (!user || !canJudge(user)) redirect("/courts");
+  if (!user || !canModerateCourt(user)) redirect("/courts");
   const action = value(form, "action", 20);
   const location = value(form, "location", 160);
   const time = Date.parse(value(form, "at", 20) + "Z");
   const verdict = value(form, "verdict", 4000);
+  const reason = value(form, "reason", 1000);
   let updated: CourtCase | undefined;
   await saveCase((cases) => {
     const item = cases.find((record) => record.id === id);
-    if (!item || item.verdict) return;
-    if (action === "schedule" && location && time > Date.now()) {
+    if (!item || item.verdict || item.decision?.kind === "rejected") return;
+    if (action === "schedule" && canJudge(user) && location && time > Date.now()) {
       item.hearing = { at: new Date(time).toISOString(), location };
-    } else if (action === "verdict" && verdict && item.hearing && Date.parse(item.hearing.at) <= Date.now()) {
+      delete item.decision;
+    } else if (action === "verdict" && canJudge(user) && verdict && item.hearing && Date.parse(item.hearing.at) <= Date.now()) {
       item.verdict = { text: verdict, judge: user.mcNick || user.username, at: new Date().toISOString() };
+    } else if (action === "cancel" && item.hearing && reason) {
+      delete item.hearing;
+      item.decision = { kind: "cancelled", reason };
+    } else if (action === "reject" && !item.hearing && reason) {
+      item.decision = { kind: "rejected", reason };
     } else {
       return;
     }
@@ -73,11 +80,18 @@ export async function manageCase(id: string, form: FormData) {
 
   const href = `/courts/${id}`;
   if (!updated) redirect(href + "?notice=invalid");
-  const title = updated.verdict ? "Опубликован вердикт SolarMC" : "Назначено заседание SolarMC";
-  const description = updated.verdict
+  const titles: Record<string, string> = {
+    schedule: "Назначено заседание SolarMC",
+    verdict: "Опубликован вердикт SolarMC",
+    cancel: "Заседание SolarMC отменено",
+    reject: "Иск SolarMC отклонён",
+  };
+  const description = updated.decision
+    ? updated.subject + "\n" + updated.decision.reason
+    : updated.verdict
     ? updated.subject
     : `${updated.subject}\nДата и время: <t:${Math.floor(Date.parse(updated.hearing!.at) / 1000)}:F>\nМесто в игре: ${updated.hearing!.location}`;
-  const delivered = await notify(updated, title, description);
+  const delivered = await notify(updated, titles[action], description);
   revalidatePath("/courts");
   revalidatePath(href);
   redirect(href + (delivered ? "?notice=sent" : "?notice=partial"));
