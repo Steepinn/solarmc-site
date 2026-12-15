@@ -119,25 +119,16 @@ export async function POST(req: NextRequest) {
     reportedPlayer: category === "report" ? reportedPlayer : undefined,
   });
 
-  const notifyBody = [
-    text,
-    category === "report"
-      ? `\nНарушитель: ${reportedPlayer}\nПункт: ${rulePoint}\nКогда: ${incidentDate} ${incidentTime}`
-      : "",
-    evidence.urls.length ? `\nДоказательства:\n${evidence.urls.join("\n")}` : "",
-  ]
-    .filter(Boolean)
-    .join("");
-
   const channel = await notifySupportTicket({
     number: ticket.number,
     id: ticket.id,
     discordId: ticket.discordId,
     discordUsername: ticket.discordUsername,
+    discordAvatar: ticket.discordAvatar,
     category: ticket.category,
     categoryLabel: supportCategoryLabels[ticket.category],
     subject: ticket.subject,
-    body: notifyBody,
+    body: text,
     evidenceUrls: evidence.urls,
     rulePoint: ticket.rulePoint,
     incidentAt: ticket.incidentAt,

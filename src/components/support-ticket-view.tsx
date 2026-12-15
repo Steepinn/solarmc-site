@@ -60,6 +60,8 @@ export function SupportTicketView({
   const [replyEvidence, setReplyEvidence] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [discordRefresh, setDiscordRefresh] = useState("");
+  const [refreshingDiscord, setRefreshingDiscord] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const chatRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -146,6 +148,25 @@ export function SupportTicketView({
     }
   }
 
+  async function refreshDiscord() {
+    setRefreshingDiscord(true);
+    setDiscordRefresh("");
+    try {
+      const res = await fetch(`/api/support/${ticket.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "refresh_discord" }),
+      });
+      if (!res.ok) throw new Error("Discord refresh failed");
+      const { updated, failed } = await res.json();
+      setDiscordRefresh(failed ? `Обновлено: ${updated}. Ошибок Discord: ${failed}.` : `Обновлено сообщений: ${updated}.`);
+    } catch {
+      setDiscordRefresh("Не удалось обновить сообщения в Discord.");
+    } finally {
+      setRefreshingDiscord(false);
+    }
+  }
+
   const cooldownSec = Math.ceil(cooldown / 1000);
 
   return (
@@ -158,6 +179,14 @@ export function SupportTicketView({
           <ArrowLeft className="size-4" />
           К списку
         </Link>
+        {isStaff && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className="btn-secondary" onClick={refreshDiscord} disabled={refreshingDiscord}>
+              {refreshingDiscord ? "Обновление…" : "Обновить карточки в Discord"}
+            </button>
+            {discordRefresh && <span role="status" className="text-xs text-muted-foreground">{discordRefresh}</span>}
+          </div>
+        )}
         <span
           className={cn(
             "rounded-full px-3 py-1 text-xs font-semibold",

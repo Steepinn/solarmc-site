@@ -9,7 +9,12 @@ import {
 } from "@/lib/pass-applications";
 import { allRoleIds, roleIdsFromKeys } from "@/lib/roles";
 import type { ProjectRoleKey } from "@/lib/roles";
-import type { Application, ApplicationStatus } from "./types";
+import { supportCategoryLabels } from "./support-labels";
+import type { Application, ApplicationStatus, SupportTicket } from "./types";
+import {
+  COMPONENTS_V2, supportAvatar, supportReplyCard, supportStatusCard,
+  supportTicketCard, type SupportTicketCardInput,
+} from "./support-card";
 
 const DISCORD_API = "https://discord.com/api/v10";
 
@@ -359,21 +364,7 @@ export function parseEmbedToApplication(
   };
 }
 
-export async function notifySupportTicket(ticket: {
-  number: number;
-  id: string;
-  discordId: string;
-  discordUsername: string;
-  category: string;
-  subject: string;
-  body: string;
-  categoryLabel?: string;
-  evidenceUrls?: string[];
-  rulePoint?: string;
-  incidentAt?: string;
-  reportedPlayer?: string;
-  mcNick?: string;
-}): Promise<{ channelId: string } | null> {
+export async function notifySupportTicket(ticket: SupportTicketCardInput): Promise<{ channelId: string } | null> {
   const headers = botHeaders();
   if (!headers) return null;
 
@@ -460,104 +451,7 @@ export async function notifySupportTicket(ticket: {
 
   const channel = (await channelRes.json()) as { id: string };
 
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    process.env.SITE_URL?.replace(/\/$/, "") ||
-    "";
-  const supportLink = siteUrl ? `${siteUrl}/support` : "/support";
-  const adminLink = siteUrl ? `${siteUrl}/admin` : "/admin";
-
-  const fields: { name: string; value: string; inline?: boolean }[] = [
-    {
-      name: "Игрок",
-      value: `<@${ticket.discordId}> (${ticket.discordUsername})`,
-      inline: true,
-    },
-    {
-      name: "Категория",
-      value: ticket.categoryLabel ?? ticket.category,
-      inline: true,
-    },
-  ];
-  if (ticket.mcNick) {
-    fields.push({ name: "MC ник", value: ticket.mcNick, inline: true });
-  }
-  if (ticket.reportedPlayer) {
-    fields.push({ name: "Нарушитель", value: ticket.reportedPlayer, inline: true });
-  }
-  if (ticket.rulePoint) {
-    fields.push({ name: "Пункт правил", value: ticket.rulePoint, inline: true });
-  }
-  if (ticket.incidentAt) {
-    fields.push({
-      name: "Когда",
-      value: new Date(ticket.incidentAt).toLocaleString("ru-RU"),
-      inline: true,
-    });
-  }
-  if (ticket.evidenceUrls?.length) {
-    fields.push({
-      name: "Доказательства",
-      value: ticket.evidenceUrls.join("\n").slice(0, 1024),
-      inline: false,
-    });
-  }
-  fields.push({
-    name: "На сайте",
-    value: `[Тикет игрока](${supportLink}) · [Админка](${adminLink})\nИгрок **не** в канале — добавь вручную (+), если нужен диалог в Discord.`,
-    inline: false,
-  });
-
-  await fetch(`${DISCORD_API}/channels/${channel.id}/messages`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({
-      content: `<@&${discordConfig.staffRoleId}> новый тикет на сайте`,
-      embeds: [
-        {
-          title: `Тикет #${ticket.number} — ${ticket.subject.slice(0, 80)}`,
-          description: ticket.body.slice(0, 1500),
-          color: 0xfff200,
-          fields,
-          footer: { text: `ID: ${ticket.id}` },
-          timestamp: new Date().toISOString(),
-        },
-      ],
-      components: [
-        {
-          type: 1,
-          components: [
-            {
-              type: 2,
-              style: 4,
-              label: "Закрыть тикет",
-              custom_id: `ssup_c:${ticket.id}`,
-              emoji: { name: "🔒" },
-            },
-            {
-              type: 2,
-              style: 3,
-              label: "Открыть снова",
-              custom_id: `ssup_o:${ticket.id}`,
-              emoji: { name: "🔓" },
-            },
-          ],
-        },
-      ],
-      allowed_mentions: {
-        roles: [discordConfig.staffRoleId],
-      },
-    }),
-  });
-
-  await fetch(`${DISCORD_API}/channels/${channel.id}/messages`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({
-      content:
-        "Переписка с игроком — на сайте `/support` (сообщения сюда зеркалятся). Игрок в канал не добавлен. Кнопки выше — закрыть/открыть.",
-    }),
-  });
+  await postSupportChannelMessage(channel.id, supportTicketCard(ticket, discordConfig.staffRoleId));
 
   return { channelId: channel.id };
 }
@@ -575,14 +469,14 @@ export async function deleteSupportChannel(channelId: string): Promise<boolean> 
 
 export async function postSupportChannelMessage(
   channelId: string,
-  content: string,
+  message: string | object,
 ): Promise<string | null> {
   const headers = botHeaders();
   if (!headers) return null;
   const res = await fetch(`${DISCORD_API}/channels/${channelId}/messages`, {
     method: "POST",
     headers,
-    body: JSON.stringify({ content: content.slice(0, 1900) }),
+    body: JSON.stringify(typeof message === "string" ? { content: message.slice(0, 1900), allowed_mentions: { parse: [] } } : message),
   });
   if (!res.ok) return null;
   const msg = (await res.json()) as { id: string };
@@ -594,6 +488,7 @@ export type DiscordChannelMessage = {
   content: string;
   authorId: string;
   authorUsername: string;
+  authorAvatar?: string;
   authorBot: boolean;
   createdAt: string;
   attachments: string[];
@@ -619,7 +514,7 @@ export async function fetchSupportChannelMessages(
     id: string;
     content?: string;
     timestamp: string;
-    author: { id: string; username: string; bot?: boolean };
+    author: { id: string; username: string; avatar?: string | null; bot?: boolean };
     attachments?: Array<{ url: string }>;
     embeds?: unknown[];
   }>;
@@ -633,6 +528,7 @@ export async function fetchSupportChannelMessages(
       content: (m.content ?? "").trim(),
       authorId: m.author.id,
       authorUsername: m.author.username,
+      authorAvatar: supportAvatar(m.author.id, m.author.avatar),
       authorBot: Boolean(m.author.bot),
       createdAt: m.timestamp,
       attachments: (m.attachments ?? []).map((a) => a.url),
@@ -647,44 +543,140 @@ function siteBaseUrl() {
   );
 }
 
-/** Личное сообщение от бота (если у пользователя открыты ЛС) */
-export async function sendDiscordDm(
-  discordId: string,
-  embed: {
-    title: string;
-    description: string;
-    color?: number;
-    url?: string;
-  },
-): Promise<boolean> {
-  const headers = botHeaders();
-  if (!headers) return false;
-
-  const dmRes = await fetch(`${DISCORD_API}/users/@me/channels`, {
+async function openDiscordDm(discordId: string, headers: HeadersInit) {
+  const res = await fetch(`${DISCORD_API}/users/@me/channels`, {
     method: "POST",
     headers,
     body: JSON.stringify({ recipient_id: discordId }),
   });
-  if (!dmRes.ok) return false;
+  return res.ok ? (await res.json() as { id: string }).id : null;
+}
 
-  const dm = (await dmRes.json()) as { id: string };
-  const msgRes = await fetch(`${DISCORD_API}/channels/${dm.id}/messages`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({
-      embeds: [
-        {
-          title: embed.title.slice(0, 256),
-          description: embed.description.slice(0, 4000),
-          color: embed.color ?? 0xfff200,
-          url: embed.url,
-          footer: { text: "SolarMC" },
-          timestamp: new Date().toISOString(),
-        },
-      ],
-    }),
+async function sendDiscordDmPayload(discordId: string, payload: object) {
+  const headers = botHeaders();
+  if (!headers) return false;
+  const channelId = await openDiscordDm(discordId, headers);
+  return channelId ? Boolean(await postSupportChannelMessage(channelId, payload)) : false;
+}
+
+/** Личное сообщение от бота (если у пользователя открыты ЛС) */
+export async function sendDiscordDm(
+  discordId: string,
+  embed: { title: string; description: string; color?: number; url?: string },
+): Promise<boolean> {
+  return sendDiscordDmPayload(discordId, {
+    embeds: [{
+      ...embed,
+      title: embed.title.slice(0, 256),
+      description: embed.description.slice(0, 4000),
+      color: embed.color ?? 0xfff200,
+      footer: { text: "SolarMC" },
+      timestamp: new Date().toISOString(),
+    }],
+    allowed_mentions: { parse: [] },
   });
-  return msgRes.ok;
+}
+
+export async function dmSupportStatus(ticket: Pick<SupportTicket, "id" | "number" | "discordId">, status: "open" | "closed", by: string) {
+  return sendDiscordDmPayload(ticket.discordId, supportStatusCard(ticket, status, by));
+}
+
+type LegacySupportMessage = {
+  id: string;
+  flags: number;
+  timestamp: string;
+  content: string;
+  author: { id: string };
+  embeds?: { title?: string; description?: string; url?: string; footer?: { text: string } }[];
+  components?: { components?: { custom_id?: string }[] }[];
+};
+
+export async function refreshSupportDiscordCards(ticket: SupportTicket) {
+  const authHeaders = botHeaders();
+  if (!authHeaders) throw new Error("Discord is unavailable");
+  const headers: HeadersInit = authHeaders;
+  const botId = await getBotUserId(headers);
+  if (!botId) throw new Error("Discord bot is unavailable");
+
+  const firstMessage = ticket.messages[0];
+  const replies = new Map(ticket.messages.map((message) => [message.discordMessageId, message]));
+  const avatars = new Map<string, string | undefined>();
+  let updated = 0;
+  let failed = 0;
+
+  async function getAvatar(id: string, existing?: string) {
+    if (existing) return existing;
+    if (!avatars.has(id)) {
+      const res = await fetch(`${DISCORD_API}/users/${id}`, { headers, cache: "no-store" });
+      const user = res.ok ? (await res.json() as { avatar?: string }) : null;
+      avatars.set(id, supportAvatar(id, user?.avatar));
+    }
+    return avatars.get(id);
+  }
+
+  async function scan(channelId: string, direct: boolean) {
+    const endpoint = `${DISCORD_API}/channels/${channelId}/messages`;
+    const params = new URLSearchParams({ limit: "100" });
+    const cutoff = Date.parse(ticket.createdAt) - 60_000;
+    for (;;) {
+      const res = await fetch(`${endpoint}?${params}`, { headers, cache: "no-store" });
+      if (!res.ok) {
+        failed += 1;
+        return;
+      }
+      const messages = await res.json() as LegacySupportMessage[];
+      for (const message of messages) {
+        if (Date.parse(message.timestamp) < cutoff) return;
+        if (message.author.id !== botId || message.flags & COMPONENTS_V2) continue;
+
+        let payload: ReturnType<typeof supportReplyCard> | undefined;
+        if (direct) {
+          const embed = message.embeds?.[0];
+          const title = embed?.title;
+          if (!embed || !title || embed.footer?.text !== "SolarMC") continue;
+          if (embed.url && !embed.url.endsWith(`/support/${ticket.id}`)) continue;
+          const body = (embed.description ?? "").split(/\n+\[Открыть на сайте\]\(/)[0].trim();
+          if (title === `💬 Ответ по тикету #${ticket.number}`) {
+            const matches = ticket.messages.filter((reply) => reply.authorRole === "staff" && reply.body.slice(0, 300).trim() === body);
+            const reply = matches.length === 1 ? matches[0] : undefined;
+            payload = supportReplyCard(ticket, reply ?? {
+              authorUsername: "Поддержка SolarMC", authorRole: "staff", body,
+            }, reply && await getAvatar(reply.authorDiscordId, reply.authorAvatar));
+          } else if (title === `🔒 Тикет #${ticket.number} закрыт` || title === `🔓 Тикет #${ticket.number} снова открыт`) {
+            const by = body.match(/^Модератор (.+) (?:закрыл|снова открыл) тикет\.$/)?.[1] ?? "Команда SolarMC";
+            payload = supportStatusCard(ticket, title.startsWith("🔒") ? "closed" : "open", by);
+          }
+        } else if (message.components?.some((row) => row.components?.some((button) => button.custom_id === `ssup_c:${ticket.id}`))) {
+          payload = supportTicketCard({ ...ticket, body: firstMessage?.body ?? ticket.subject, categoryLabel: supportCategoryLabels[ticket.category] });
+        } else if (message.content.startsWith("🌐 **")) {
+          const legacy = message.content.match(/^🌐 \*\*(.+?)\*\* \(сайт\):\n([\s\S]*)$/);
+          const reply = replies.get(message.id) ?? (legacy && ticket.messages.find((entry) =>
+            (entry.authorRole === "staff" ? `${entry.authorUsername} · Staff` : ticket.mcNick ?? entry.authorUsername) === legacy[1] &&
+            [entry.body, ...(entry.evidenceUrls?.length ? ["", "Доказательства:", ...entry.evidenceUrls] : [])].join("\n") === legacy[2]
+          ));
+          if (reply) payload = supportReplyCard(ticket, reply, await getAvatar(reply.authorDiscordId, reply.authorAvatar));
+        }
+        if (!payload) continue;
+
+        const edited = await fetch(`${endpoint}/${message.id}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ ...payload, flags: message.flags | COMPONENTS_V2, content: null, embeds: [] }),
+        });
+        if (edited.ok) updated += 1;
+        else failed += 1;
+      }
+      const oldest = messages.at(-1);
+      if (messages.length < 100 || !oldest) return;
+      params.set("before", oldest.id);
+    }
+  }
+
+  if (ticket.discordChannelId) await scan(ticket.discordChannelId, false);
+  const dmChannelId = await openDiscordDm(ticket.discordId, headers);
+  if (dmChannelId) await scan(dmChannelId, true);
+  else failed += 1;
+  return { updated, failed };
 }
 
 export async function dmSupportReply(input: {
@@ -695,18 +687,30 @@ export async function dmSupportReply(input: {
   fromStaff: boolean;
   /** По умолчанию support; для заявок — applications */
   kind?: "support" | "application";
+  authorName?: string;
+  authorAvatar?: string;
+  evidenceUrls?: string[];
 }) {
+  if (input.kind !== "application") {
+    return sendDiscordDmPayload(input.discordId, supportReplyCard(
+      { id: input.ticketId, number: input.ticketNumber },
+      {
+        authorUsername: input.authorName ?? "Поддержка SolarMC",
+        authorRole: input.fromStaff ? "staff" : "user",
+        body: input.preview,
+        evidenceUrls: input.evidenceUrls,
+      },
+      input.authorAvatar,
+    ));
+  }
+
   const base = siteBaseUrl();
-  const kind = input.kind ?? "support";
-  const href = base
-    ? `${base}/${kind === "application" ? "applications" : "support"}/${input.ticketId}`
-    : undefined;
-  const label = kind === "application" ? "заявке" : "тикету";
+  const href = base ? `${base}/applications/${input.ticketId}` : undefined;
   const num = input.ticketNumber ? `#${input.ticketNumber}` : "";
   return sendDiscordDm(input.discordId, {
     title: input.fromStaff
-      ? `💬 Ответ по ${label} ${num}`.trim()
-      : `💬 Новое сообщение в ${label} ${num}`.trim(),
+      ? `💬 Ответ по заявке ${num}`.trim()
+      : `💬 Новое сообщение в заявке ${num}`.trim(),
     description: [
       input.preview.slice(0, 300) || "Новое сообщение",
       href ? `\n[Открыть на сайте](${href})` : "",

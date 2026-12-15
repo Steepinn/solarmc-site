@@ -6,6 +6,7 @@ import {
   postSupportChannelMessage,
 } from "@/lib/discord-bot";
 import { createNotification } from "@/lib/notifications-db";
+import { supportReplyCard } from "@/lib/support-card";
 import { supportCategoryLabels } from "@/lib/support-labels";
 import {
   addSupportMessage,
@@ -13,7 +14,7 @@ import {
   getSupportTicketById,
   setSupportTicketChannel,
 } from "@/lib/support-db";
-import type { SupportTicket } from "@/lib/types";
+import type { SupportMessage, SupportTicket } from "@/lib/types";
 
 const SITE_BRIDGE_PREFIX = "🌐 ";
 
@@ -60,7 +61,9 @@ export async function syncSupportTicketFromDiscord(
         authorDiscordId: msg.authorId,
         authorUsername: msg.authorUsername,
         authorRole,
-        body,
+        body: msg.content || "Вложения",
+        evidenceUrls: msg.attachments,
+        authorAvatar: msg.authorAvatar,
         discordMessageId: msg.id,
         createdAt: msg.createdAt,
       },
@@ -83,7 +86,10 @@ export async function syncSupportTicketFromDiscord(
           discordId: ticket.discordId,
           ticketNumber: ticket.number,
           ticketId: ticket.id,
-          preview: body,
+          preview: msg.content,
+          authorName: msg.authorUsername,
+          authorAvatar: msg.authorAvatar,
+          evidenceUrls: msg.attachments,
           fromStaff: true,
         });
       } else {
@@ -103,27 +109,20 @@ export async function syncSupportTicketFromDiscord(
 /** Отправить сообщение с сайта в Discord-канал тикета */
 export async function mirrorSupportMessageToDiscord(
   ticket: SupportTicket,
-  messageId: string,
-  authorLabel: string,
-  body: string,
-  evidenceUrls?: string[],
+  message: SupportMessage,
 ) {
   if (!ticket.discordChannelId) return;
 
-  const lines = [
-    `${SITE_BRIDGE_PREFIX}**${authorLabel}** (сайт):`,
-    body,
-  ];
-  if (evidenceUrls?.length) {
-    lines.push("", "Доказательства:", ...evidenceUrls);
-  }
-
   const discordMessageId = await postSupportChannelMessage(
     ticket.discordChannelId,
-    lines.join("\n"),
+    {
+      ...supportReplyCard(ticket, message, message.authorAvatar),
+      nonce: message.id.replace(/-/g, "").slice(0, 25),
+      enforce_nonce: true,
+    },
   );
   if (discordMessageId) {
-    await attachDiscordMessageId(ticket.id, messageId, discordMessageId);
+    await attachDiscordMessageId(ticket.id, message.id, discordMessageId);
   }
 }
 
@@ -174,6 +173,7 @@ export async function reopenSupportDiscordChannel(
     id: ticket.id,
     discordId: ticket.discordId,
     discordUsername: ticket.discordUsername,
+    discordAvatar: ticket.discordAvatar,
     category: ticket.category,
     categoryLabel: supportCategoryLabels[ticket.category],
     subject: ticket.subject,

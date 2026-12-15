@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getEnrichedSession } from "@/lib/auth";
-import { dmSupportReply, sendDiscordDm } from "@/lib/discord-bot";
+import { dmSupportReply, dmSupportStatus, refreshSupportDiscordCards } from "@/lib/discord-bot";
 import { createNotification } from "@/lib/notifications-db";
+import { supportAvatar } from "@/lib/support-card";
 import { parseEvidenceUrls } from "@/lib/support-evidence";
 import {
   addSupportMessage,
@@ -93,9 +94,11 @@ export async function POST(req: NextRequest, { params }: Params) {
     }
   }
 
+  const authorAvatar = supportAvatar(session.discordId, session.avatar);
   const updated = await addSupportMessage(id, {
     authorDiscordId: session.discordId,
     authorUsername: session.username,
+    authorAvatar,
     authorRole,
     body: text,
     evidenceUrls: evidence.urls,
@@ -106,18 +109,7 @@ export async function POST(req: NextRequest, { params }: Params) {
   }
 
   const last = updated.messages.at(-1);
-  if (last) {
-    const label = session.isAdmin
-      ? `${session.username} · Staff`
-      : session.mcNick ?? session.username;
-    await mirrorSupportMessageToDiscord(
-      updated,
-      last.id,
-      label,
-      text,
-      evidence.urls,
-    );
-  }
+  if (last) await mirrorSupportMessageToDiscord(updated, last);
 
   if (authorRole === "staff") {
     await createNotification({
@@ -132,6 +124,9 @@ export async function POST(req: NextRequest, { params }: Params) {
       ticketNumber: ticket.number,
       ticketId: ticket.id,
       preview: text,
+      authorName: session.username,
+      authorAvatar,
+      evidenceUrls: evidence.urls,
       fromStaff: true,
     });
   } else {
@@ -161,6 +156,14 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   }
 
   const body = await req.json();
+  if (body.action === "refresh_discord") {
+    if (!session.isAdmin) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    try {
+      return NextResponse.json(await refreshSupportDiscordCards(ticket));
+    } catch {
+      return NextResponse.json({ error: "discord_unavailable" }, { status: 502 });
+    }
+  }
   const status = body.status as SupportTicketStatus;
 
   if (!["open", "answered", "closed"].includes(status)) {
@@ -197,22 +200,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
         body: `Модератор ${session.username} закрыл тикет`,
         href: `/support/${ticket.id}`,
       });
-      const base =
-        process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-        process.env.SITE_URL?.replace(/\/$/, "") ||
-        "";
-      const href = base ? `${base}/support/${ticket.id}` : undefined;
-      void sendDiscordDm(ticket.discordId, {
-        title: `🔒 Тикет #${ticket.number} закрыт`,
-        description: [
-          `Модератор ${session.username} закрыл тикет.`,
-          href ? `\n[Открыть на сайте](${href})` : "",
-        ]
-          .filter(Boolean)
-          .join("\n"),
-        color: 0x94a3b8,
-        url: href,
-      });
+      void dmSupportStatus(ticket, "closed", session.username);
     } else {
       await createNotification({
         audience: "staff",

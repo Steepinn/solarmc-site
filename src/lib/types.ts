@@ -55,6 +55,7 @@ export type SupportMessage = {
   id: string;
   authorDiscordId: string;
   authorUsername: string;
+  authorAvatar?: string;
   authorRole: "user" | "staff";
   body: string;
   evidenceUrls?: string[];

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendDiscordDm } from "@/lib/discord-bot";
+import { dmSupportStatus } from "@/lib/discord-bot";
 import { createNotification } from "@/lib/notifications-db";
 import {
   getSupportTicketById,
@@ -18,14 +18,6 @@ function actionSecretOk(req: NextRequest) {
   const header = req.headers.get("x-solar-bot-secret")?.trim();
   const auth = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim();
   return header === secret || auth === secret;
-}
-
-function ticketSiteUrl(ticketId: string) {
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    process.env.SITE_URL?.replace(/\/$/, "") ||
-    "";
-  return base ? `${base}/support/${ticketId}` : undefined;
 }
 
 /** Действия из Discord-кнопок (SOLARBOT) */
@@ -68,18 +60,7 @@ export async function POST(req: NextRequest) {
       body: `Модератор ${by} закрыл тикет «${ticket.subject}»`,
       href: `/support/${ticket.id}`,
     });
-    const href = ticketSiteUrl(ticket.id);
-    void sendDiscordDm(ticket.discordId, {
-      title: `🔒 Тикет #${ticket.number} закрыт`,
-      description: [
-        `Модератор ${by} закрыл тикет.`,
-        href ? `\n[Открыть на сайте](${href})` : "",
-      ]
-        .filter(Boolean)
-        .join("\n"),
-      color: 0x94a3b8,
-      url: href,
-    });
+    void dmSupportStatus(ticket, "closed", by);
     return NextResponse.json({ ticket: closed, channelDeleted: true });
   }
 
@@ -94,18 +75,7 @@ export async function POST(req: NextRequest) {
     body: `Модератор ${by} снова открыл тикет «${ticket.subject}»`,
     href: `/support/${ticket.id}`,
   });
-  const href = ticketSiteUrl(ticket.id);
-  void sendDiscordDm(ticket.discordId, {
-    title: `🔓 Тикет #${ticket.number} снова открыт`,
-    description: [
-      `Модератор ${by} снова открыл тикет.`,
-      href ? `\n[Открыть на сайте](${href})` : "",
-    ]
-      .filter(Boolean)
-      .join("\n"),
-    color: 0xfff200,
-    url: href,
-  });
+  void dmSupportStatus(ticket, "open", by);
   return NextResponse.json({
     ticket: reopened,
     channelId: reopened.discordChannelId ?? null,
