@@ -4,9 +4,9 @@ import {
   fetchSupportChannelMessages,
   notifySupportTicket,
   postSupportChannelMessage,
+  postSupportReply,
 } from "@/lib/discord-bot";
 import { createNotification } from "@/lib/notifications-db";
-import { supportReplyCard } from "@/lib/support-card";
 import { supportCategoryLabels } from "@/lib/support-labels";
 import {
   addSupportMessage,
@@ -113,14 +113,7 @@ export async function mirrorSupportMessageToDiscord(
 ) {
   if (!ticket.discordChannelId) return;
 
-  const discordMessageId = await postSupportChannelMessage(
-    ticket.discordChannelId,
-    {
-      ...supportReplyCard(ticket, message, message.authorAvatar),
-      nonce: message.id.replace(/-/g, "").slice(0, 25),
-      enforce_nonce: true,
-    },
-  );
+  const discordMessageId = await postSupportReply(ticket, message).catch(() => null);
   if (discordMessageId) {
     await attachDiscordMessageId(ticket.id, message.id, discordMessageId);
   }

@@ -180,13 +180,20 @@ export function getDiscordOAuthUrl(origin: string, state?: string) {
   return `https://discord.com/api/oauth2/authorize?${params}`;
 }
 
+type DiscordGuildMember = {
+  roles: string[];
+  nick?: string | null;
+  avatar?: string | null;
+  user?: { username: string; global_name?: string | null; avatar?: string | null };
+};
+
 export async function fetchGuildMember(discordId: string, accessToken: string) {
   const res = await fetch(
     `${DISCORD_API}/users/@me/guilds/${discordConfig.guildId}/member`,
     { headers: { Authorization: `Bearer ${accessToken}` } },
   );
   if (!res.ok) return null;
-  return res.json() as Promise<{ roles: string[]; nick?: string | null }>;
+  return res.json() as Promise<DiscordGuildMember>;
 }
 
 export async function fetchGuildMemberByBot(discordId: string) {
@@ -202,7 +209,7 @@ export async function fetchGuildMemberByBot(discordId: string) {
     },
   );
   if (!res.ok) return null;
-  return res.json() as Promise<{ roles: string[]; nick?: string | null }>;
+  return res.json() as Promise<DiscordGuildMember>;
 }
 
 export function memberFlags(roles: string[] = []) {

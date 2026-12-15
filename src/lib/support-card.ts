@@ -15,13 +15,35 @@ export function supportTicketUrl(id: string) {
   return `${base.replace(/\/+$/, "")}/support/${encodeURIComponent(id)}`;
 }
 
-export function supportAvatar(id: string, hash?: string | null) {
+export function supportAvatar(id: string, avatar?: string | null, guildId?: string) {
   if (!/^\d{17,20}$/.test(id)) return undefined;
-  if (hash && /^(?:a_)?[a-f\d]{32}$/i.test(hash)) {
-    return `https://cdn.discordapp.com/avatars/${id}/${hash}.${hash.startsWith("a_") ? "gif" : "png"}?size=128`;
+  const hash = avatar?.match(/^(?:https:\/\/cdn\.discordapp\.com\/avatars\/\d+\/)?((?:a_)?[a-f\d]{32})(?:\.(?:png|gif|webp)(?:\?.*)?)?$/i)?.[1];
+  if (hash) {
+    const path = guildId ? `guilds/${guildId}/users/${id}/avatars` : `avatars/${id}`;
+    return `https://cdn.discordapp.com/${path}/${hash}.${hash.startsWith("a_") ? "gif" : "png"}?size=128`;
   }
   const index = (BigInt(id) >> BigInt(22)) % BigInt(6);
   return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
+}
+
+export function supportReplyPreview(
+  ticketId: string,
+  username: string,
+  avatar: string | undefined,
+  body: string,
+  urls: string[] = [],
+) {
+  return {
+    embeds: [{
+      author: { name: singleLine(username).slice(0, 256) || "Поддержка SolarMC", icon_url: avatar, url: supportTicketUrl(ticketId) },
+      description: body || undefined,
+      fields: urls.length ? [{
+        name: "Вложения",
+        value: urls.map((url, index) => `[Открыть ${index + 1}](<${url}>)`).join("\n").slice(0, 1024),
+      }] : undefined,
+    }],
+    allowed_mentions: { parse: [] },
+  };
 }
 
 function heading(content: string, avatar?: string) {

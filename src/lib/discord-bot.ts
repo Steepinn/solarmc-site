@@ -10,9 +10,9 @@ import {
 import { allRoleIds, roleIdsFromKeys } from "@/lib/roles";
 import type { ProjectRoleKey } from "@/lib/roles";
 import { supportCategoryLabels } from "./support-labels";
-import type { Application, ApplicationStatus, SupportTicket } from "./types";
+import type { Application, ApplicationStatus, SupportMessage, SupportTicket } from "./types";
 import {
-  COMPONENTS_V2, supportAvatar, supportReplyCard, supportStatusCard,
+  COMPONENTS_V2, supportAvatar, supportReplyCard, supportReplyPreview, supportStatusCard,
   supportTicketCard, type SupportTicketCardInput,
 } from "./support-card";
 
@@ -25,6 +25,7 @@ const PERM_ATTACH = 32768;
 const PERM_EMBED = 16384;
 const PERM_MANAGE_CH = 16;
 const PERM_MANAGE_MSG = 8192;
+const PERM_MANAGE_WEBHOOKS = 1 << 29;
 
 function botHeaders() {
   const token = process.env.DISCORD_BOT_TOKEN;
@@ -392,6 +393,7 @@ export async function notifySupportTicket(ticket: SupportTicketCardInput): Promi
     PERM_EMBED,
     PERM_MANAGE_CH,
     PERM_MANAGE_MSG,
+    PERM_MANAGE_WEBHOOKS,
   );
 
   const channelRes = await fetch(`${DISCORD_API}/guilds/${discordConfig.guildId}/channels`, {
@@ -483,6 +485,86 @@ export async function postSupportChannelMessage(
   return msg.id;
 }
 
+type SupportWebhook = { id: string; token?: string; name: string; type: number; user?: { id: string } };
+const SUPPORT_WEBHOOK_NAME = "SolarMC Support";
+const supportWebhookRequests = new Map<string, Promise<SupportWebhook | null>>();
+
+async function findOrCreateSupportWebhook(channelId: string, headers: HeadersInit) {
+  const endpoint = `${DISCORD_API}/channels/${channelId}/webhooks`;
+  const [botId, res] = await Promise.all([
+    getBotUserId(headers),
+    fetch(endpoint, { headers, cache: "no-store", signal: AbortSignal.timeout(5000) }),
+  ]);
+  if (!botId || !res.ok) return null;
+  const webhooks = await res.json() as SupportWebhook[];
+  const existing = webhooks.find((hook) => hook.type === 1 && hook.name === SUPPORT_WEBHOOK_NAME && hook.user?.id === botId && hook.token);
+  if (existing) return existing;
+  const created = await fetch(endpoint, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ name: SUPPORT_WEBHOOK_NAME }),
+    signal: AbortSignal.timeout(5000),
+  });
+  return created.ok ? await created.json() as SupportWebhook : null;
+}
+
+function getSupportWebhook(channelId: string, headers: HeadersInit) {
+  const pending = supportWebhookRequests.get(channelId);
+  if (pending) return pending;
+  const request = findOrCreateSupportWebhook(channelId, headers)
+    .catch(() => null)
+    .finally(() => supportWebhookRequests.delete(channelId));
+  supportWebhookRequests.set(channelId, request);
+  return request;
+}
+
+function splitSupportReply(content: string) {
+  const parts: string[] = [];
+  while (content.length > 2000) {
+    const space = Math.max(content.lastIndexOf("\n", 1999), content.lastIndexOf(" ", 1999));
+    const endsOnHighSurrogate = /[\uD800-\uDBFF]/.test(content[1999]);
+    const end = space >= 1000 ? space + 1 : endsOnHighSurrogate ? 1999 : 2000;
+    parts.push(content.slice(0, end));
+    content = content.slice(end);
+  }
+  if (content.trim()) parts.push(content);
+  return parts;
+}
+
+export async function postSupportReply(ticket: Pick<SupportTicket, "id" | "discordChannelId">, message: SupportMessage) {
+  const channelId = ticket.discordChannelId;
+  const headers = botHeaders();
+  if (!channelId || !headers) return null;
+  const hook = await getSupportWebhook(channelId, headers);
+  const username = message.authorUsername.replace(/\s+/g, " ").trim() || "SolarMC";
+  const urls = message.evidenceUrls ?? [];
+  const parts = splitSupportReply([message.body, ...urls].join("\n"));
+  let firstId: string | null = null;
+  for (const [index, content] of parts.entries()) {
+    let messageId = null;
+    if (hook?.token) {
+      const res = await fetch(`${DISCORD_API}/webhooks/${hook.id}/${hook.token}?wait=true`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content, username: username.slice(0, 80), avatar_url: message.authorAvatar, allowed_mentions: { parse: [] } }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (res.ok) messageId = (await res.json() as { id: string }).id;
+      else if (![400, 401, 403, 404, 429].includes(res.status)) return firstId;
+    }
+    if (!messageId) {
+      messageId = await postSupportChannelMessage(channelId, {
+        ...supportReplyPreview(ticket.id, username, message.authorAvatar, content),
+        nonce: `${message.id.replace(/-/g, "").slice(0, 22)}-${index}`,
+        enforce_nonce: true,
+      });
+    }
+    if (!messageId) return firstId;
+    firstId ??= messageId;
+  }
+  return firstId;
+}
+
 export type DiscordChannelMessage = {
   id: string;
   content: string;
@@ -514,6 +596,7 @@ export async function fetchSupportChannelMessages(
     id: string;
     content?: string;
     timestamp: string;
+    webhook_id?: string;
     author: { id: string; username: string; avatar?: string | null; bot?: boolean };
     attachments?: Array<{ url: string }>;
     embeds?: unknown[];
@@ -529,7 +612,7 @@ export async function fetchSupportChannelMessages(
       authorId: m.author.id,
       authorUsername: m.author.username,
       authorAvatar: supportAvatar(m.author.id, m.author.avatar),
-      authorBot: Boolean(m.author.bot),
+      authorBot: Boolean(m.author.bot || m.webhook_id),
       createdAt: m.timestamp,
       attachments: (m.attachments ?? []).map((a) => a.url),
     }));
@@ -692,15 +775,12 @@ export async function dmSupportReply(input: {
   evidenceUrls?: string[];
 }) {
   if (input.kind !== "application") {
-    return sendDiscordDmPayload(input.discordId, supportReplyCard(
-      { id: input.ticketId, number: input.ticketNumber },
-      {
-        authorUsername: input.authorName ?? "Поддержка SolarMC",
-        authorRole: input.fromStaff ? "staff" : "user",
-        body: input.preview,
-        evidenceUrls: input.evidenceUrls,
-      },
+    return sendDiscordDmPayload(input.discordId, supportReplyPreview(
+      input.ticketId,
+      input.authorName ?? "Поддержка SolarMC",
       input.authorAvatar,
+      input.preview,
+      input.evidenceUrls,
     ));
   }
 

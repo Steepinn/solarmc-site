@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getEnrichedSession } from "@/lib/auth";
+import { fetchGuildMemberByBot, getEnrichedSession } from "@/lib/auth";
+import { discordConfig } from "@/lib/bot-config";
 import { dmSupportReply, dmSupportStatus, refreshSupportDiscordCards } from "@/lib/discord-bot";
 import { createNotification } from "@/lib/notifications-db";
 import { supportAvatar } from "@/lib/support-card";
@@ -94,10 +95,14 @@ export async function POST(req: NextRequest, { params }: Params) {
     }
   }
 
-  const authorAvatar = supportAvatar(session.discordId, session.avatar);
+  const member = await fetchGuildMemberByBot(session.discordId).catch(() => null);
+  const authorUsername = member?.nick ?? member?.user?.global_name ?? member?.user?.username ?? session.username;
+  const authorAvatar = member?.avatar
+    ? supportAvatar(session.discordId, member.avatar, discordConfig.guildId)
+    : supportAvatar(session.discordId, member?.user ? member.user.avatar : session.avatar);
   const updated = await addSupportMessage(id, {
     authorDiscordId: session.discordId,
-    authorUsername: session.username,
+    authorUsername,
     authorAvatar,
     authorRole,
     body: text,
@@ -124,7 +129,7 @@ export async function POST(req: NextRequest, { params }: Params) {
       ticketNumber: ticket.number,
       ticketId: ticket.id,
       preview: text,
-      authorName: session.username,
+      authorName: authorUsername,
       authorAvatar,
       evidenceUrls: evidence.urls,
       fromStaff: true,
