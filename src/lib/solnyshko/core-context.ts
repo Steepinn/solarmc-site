@@ -27,7 +27,7 @@ export function buildCoreContext(_audience?: SolAudience): string {
     "ИГРОК-КОМАНДЫ: /cd меню, /bal /pay /baltop, /msg /reply, /report /ask, /skin, /sit /lay /crawl /spin, /afk, /list, /dslink.",
     "СКИЛЛЫ: клавиша K (Puffish). Сфера перепрокачки из /shop сбрасывает все 4 дерева, возвращает потраченные очки, сохраняет опыт веток и расходуется по ПКМ. Команда выдачи для admin: /solarskills give <игрок>. Голос V. Пинг часто Mouse5 (/pingwheel config).",
     "Мод Origins (расы) с сезона снят — не советуй расы и не обещай смену происхождения.",
-    "Донат SONNE: hat, workbench, 1 пассивный pet, maphide /hide /show, промо, без КД чата/скина. Нет nick/ec/fly/kits/homes/tpa.",
+    "Донат SONNE: hat, workbench, 1 пассивный pet, maphide /hide /show, промо, без КД чата/скина, личная погода /pweather. Нет nick/ec/fly/kits/homes/tpa.",
     "SONNE+: всё SONNE + 1 pet любых типов, pet hat, HEX имени питомца.",
     "ПРОХОДКА (важно): 1) войти на сайт через Discord (/api/auth/discord) 2) открыть страницу заявок /applications и подать заявку ТАМ. Это НЕ Discord-slash команда.",
     "ЛАУНЧЕР / КЛИЕНТ (не выдумывай шаги!):",

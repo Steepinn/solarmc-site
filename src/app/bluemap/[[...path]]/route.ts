@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getMapUpstream } from "@/lib/map-config";
+import { snapshotFile } from "@/lib/map-snapshot";
 
 export const runtime = "nodejs";
 
@@ -52,7 +53,7 @@ async function proxy(req: NextRequest, pathParts: string[] = []) {
 
   let upstream: Response;
   try {
-    upstream = await fetch(target, {
+    upstream = (await snapshotFile(pathParts, req.method)) ?? await fetch(target, {
       method: req.method,
       headers: {
         Accept: req.headers.get("accept") ?? "*/*",
@@ -70,7 +71,6 @@ async function proxy(req: NextRequest, pathParts: string[] = []) {
         error: "map_unreachable",
         message:
           "Сервер карты не отвечает. Проверь BlueMap на сервере и MAP_UPSTREAM (порт 8100).",
-        upstream: upstreamBase,
       },
       { status: 502 },
     );
@@ -79,6 +79,7 @@ async function proxy(req: NextRequest, pathParts: string[] = []) {
   const headers = new Headers();
   for (const key of [
     "content-type",
+    ...(upstream.headers.has("content-encoding") && !upstream.url ? ["content-encoding"] : []),
     "etag",
     "last-modified",
     "accept-ranges",
@@ -92,7 +93,7 @@ async function proxy(req: NextRequest, pathParts: string[] = []) {
 
   const contentType = upstream.headers.get("content-type") ?? "";
 
-  if (contentType.includes("text/html")) {
+  if (req.method !== "HEAD" && contentType.includes("text/html") && upstream.ok) {
     let html = await upstream.text();
     if (!/<\s*base\s/i.test(html)) {
       html = html.replace(

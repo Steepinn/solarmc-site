@@ -16,7 +16,7 @@ export type FaqHit = {
 const ORIGINS_REMOVED =
   "Мод **Origins (расы)** с сезона **снят** — выбора расы и перерождения больше нет. Качай скиллы на **K**, старт — [как начать](/docs/guides/how-to-start).";
 
-const SONNE = `**SONNE** — префикс ☀, /hat, /wb, 1 пассивный pet, /hide /show, промо, без КД чата и /skin. Без nick, /ec, fly, kits, homes, tpa.
+const SONNE = `**SONNE** — префикс ☀, /hat, /wb, 1 пассивный pet, /hide /show, промо, без КД чата и /skin, личная погода /pweather. Без nick, /ec, fly, kits, homes, tpa.
 
 **SONNE+** — всё то же + 1 pet любых типов, pet на голове, HEX имени.
 

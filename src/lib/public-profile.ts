@@ -86,7 +86,7 @@ export async function resolvePublicProfile(slugRaw: string): Promise<PublicProfi
 export async function loadAdvancementsForProfile(profile: PublicProfile) {
   if (profile.discordId) {
     const byDiscord = await loadPlayerAdvancementsByDiscordId(profile.discordId);
-    if (byDiscord.uuid) return byDiscord;
+    if (byDiscord.uuid || !profile.mcNick) return byDiscord;
   }
   if (profile.mcNick) {
     return loadPlayerAdvancementsByMcNick(profile.mcNick);

@@ -40,7 +40,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext) {
 
   const mcNick = profile.mcNick?.trim() || profile.displayName;
   const stats: { label: string; tone?: string }[] = [
-    { label: `Достижений: ${advancements.total}`, tone: "muted" },
+    { label: advancements.source === "unavailable" ? "Достижения временно недоступны" : `Достижений: ${advancements.total}`, tone: "muted" },
   ];
   if (publicRoles.hasWhitelist) {
     stats.push({ label: "Проходка", tone: "success" });

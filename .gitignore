@@ -1,4 +1,6 @@
 node_modules
+.map-snapshot/
+.map-download-*/
 .next
 out
 .env

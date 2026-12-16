@@ -11,7 +11,7 @@ type Props = {
   total: number;
   byCategory: Record<string, number>;
   items: PlayerAdvancement[];
-  source: "server" | "empty" | "unavailable";
+  source: "server" | "snapshot" | "empty" | "unavailable";
   compact?: boolean;
 };
 
