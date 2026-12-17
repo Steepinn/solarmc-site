@@ -1,0 +1,10 @@
+{
+  "ref": "solarmc_browser_challenge",
+  "description": "SolarMC browser verification",
+  "expression": "(http.request.method eq \"GET\" and any(http.request.headers[\"accept\"][*] contains \"text/html\") and not starts_with(http.request.uri.path, \"/api/\") and not starts_with(http.request.uri.path, \"/_next/\") and not starts_with(http.request.uri.path, \"/bluemap/\"))",
+  "action": "set_config",
+  "action_parameters": {
+    "security_level": "under_attack"
+  },
+  "enabled": true
+}

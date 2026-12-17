@@ -1,102 +1,33 @@
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { homeLinks, siteConfig } from "@/config/site";
-import { GalleryMarquee } from "@/components/gallery-marquee";
-import { LinkCard } from "@/components/link-card";
-import { Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, Compass, Download, Map, MessageCircle, ShieldCheck, Sun, Swords, Users } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import "./private-server.css";
+import { SiteMenu } from "./site-menu";
 
-function DiscordIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden>
-      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z" />
-    </svg>
-  );
-}
+const stories = [
+  { image: "/gallery/screenshot-7.png", icon: Users, title: "Найди своих", text: "Знакомься, объединяйся с соседями и превращай маленькое поселение в город.", href: "/cities", label: "Города и сообщество" },
+  { image: "/gallery/screenshot-3.png", icon: Swords, title: "Шагни в неизвестность", text: "Собирай команду, исследуй данжи и открывай новые стороны привычного мира.", href: "/docs/mods/dungeons-pve", label: "Приключения и PvE" },
+  { image: "/gallery/screenshot-8.png", icon: Compass, title: "Оставь свой след", text: "Первый дом, большой проект или тихая жизнь у воды. Твой путь выбираешь ты.", href: "/map", label: "Открытый мир" },
+];
 
 export function HeroSection() {
-  return (
-    <section className="hero-stage">
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center justify-center px-4 py-16 text-center lg:py-20">
-        <div className="hero-copy relative z-[1] flex w-full max-w-4xl flex-col items-center">
-          <Image
-            src="/logo.png"
-            alt="SolarMC"
-            width={720}
-            height={280}
-            className="hero-logo-mark h-auto w-[min(94vw,640px)] select-none drop-shadow-[0_0_36px_rgba(255,242,0,0.5)]"
-            priority
-          />
-          <p className="mt-6 font-display text-2xl font-semibold text-solar-gold sm:text-3xl">
-            Season 3 · Minecraft 1.21.1
-          </p>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Мир под солнцем Solar: сезоны меняют правила, боссы ждут в тени, а твоя сущность решает, кем ты станешь.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/applications" className="btn-primary pressable text-lg">
-              Заявка на проходку
-            </Link>
-            <Link
-              href="/docs/mods/obzor"
-              className="pressable inline-flex min-h-14 items-center gap-2 rounded-2xl px-3 text-lg font-bold text-foreground/80 transition hover:text-foreground"
-            >
-              Моды сезона
-              <ArrowRight className="size-5" />
-            </Link>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/launcher"
-              className="pressable inline-flex min-h-12 items-center gap-2.5 rounded-2xl border border-border bg-card px-5 py-3 text-base font-bold transition-colors hover:bg-accent"
-            >
-              <Download className="size-5 text-solar-yellow" aria-hidden />
-              Зайти через лаунчер
-            </Link>
-            <Link
-              href={siteConfig.links.discord}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-discord pressable"
-            >
-              <DiscordIcon />
-              Discord
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="orbit-hero" aria-labelledby="orbit-title">
+    <Image src="/gallery/solar-flight.jpg" alt="Панорама мира SolarMC" fill priority sizes="100vw" className="orbit-cover" />
+    <div className="orbit-shade" />
+    <div className="orbit-hero-copy"><p className="orbit-eyebrow"><span /> ПРИВАТНЫЙ MINECRAFT-СЕРВЕР · СЕЗОН 03</p><h1 id="orbit-title">Здесь начинается<br />твоя <em>история.</em></h1><p className="orbit-lead">Один мир. Свои люди. Тысячи идей.<br />Место, где хочется остаться после первого «привет».</p><div className="orbit-actions"><Link href="/applications" className="orbit-btn">Хочу к вам <ArrowUpRight size={19} /></Link><a href="#world" className="orbit-btn orbit-btn-clear">Познакомиться с миром <ArrowDown size={17} /></a></div><p className="orbit-small"><ShieldCheck size={15} /> Вход по заявке <span> / </span> Minecraft 1.21.1</p></div>
+    <div className="orbit-hero-bottom"><span>НЕ ПРОСТО БЛОКИ. МЕСТО, ГДЕ ТЫ ДОМА.</span><a href="#world" aria-label="Перейти к описанию мира"><ArrowDown size={19} /></a><span>SOLARMC — EST. TOGETHER</span></div>
+  </section>;
 }
-
 export function LinksSection() {
-  return (
-    <section className="relative z-[1] py-20">
-      <div className="mx-auto max-w-[1400px] px-4">
-        <div className="panel-surface mb-12 rounded-3xl px-6 py-7 text-center sm:px-10 sm:py-9">
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Куда дальше
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-lg text-muted-foreground">
-            Быстрые ссылки на вики, карту и соцсети сервера.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {homeLinks.map((item) => (
-            <LinkCard key={item.href} {...item} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <>
+    <section id="world" className="orbit-section"><div className="orbit-heading"><div><p className="orbit-eyebrow">01 / МИР БЕЗ ЧУЖИХ</p><h2>Маленькое сообщество.<br /><span>Большие приключения.</span></h2></div><p>Мы играем ради историй, которые создаём вместе.<br />Выживаем, строим и делаем этот мир своим.</p></div><div className="orbit-stories">{stories.map(({ icon: Icon, ...story }) => <Link href={story.href} key={story.title} className="orbit-story"><div className="orbit-story-image"><Image src={story.image} alt={story.label} fill sizes="(max-width: 700px) 100vw, 33vw" /><span><Icon size={15} />{story.label}</span><b><ArrowUpRight size={21} /></b></div><h3>{story.title}</h3><p>{story.text}</p></Link>)}</div></section>
+    <section className="orbit-invite orbit-section"><div className="orbit-invite-art"><Image src="/gallery/screenshot-1.png" alt="Ночное небо над океаном сервера SolarMC" fill sizes="(max-width: 700px) 100vw, 50vw" /><span><Sun size={26} /> ТВОЙ НОВЫЙ ЛЮБИМЫЙ МИР</span></div><div className="orbit-invite-copy"><p className="orbit-eyebrow">02 / УСТРАИВАЙСЯ ПОУДОБНЕЕ</p><h2>Твой дом может<br />быть <em>где угодно.</em></h2><p>На краю леса. В шумном городе. На острове, который ты найдёшь первым. Посмотри на наш мир — возможно, твоё место уже ждёт.</p><Link href="/map" className="orbit-inline">Открыть карту мира <Map size={18} /></Link></div></section>
+    <section id="start" className="orbit-section"><div className="orbit-heading"><div><p className="orbit-eyebrow">03 / ДО ВСТРЕЧИ НА СПАВНЕ</p><h2>Три шага до <span>«я дома».</span></h2></div><Link href="/docs/guides/how-to-start" className="orbit-inline">Гайд для новичка <ArrowUpRight size={17} /></Link></div><div className="orbit-steps">{[{ number: "01", icon: BookOpen, title: "Познакомься с правилами", text: "Уважение к игрокам и их постройкам — основа нашего мира.", href: "/docs/informaciya/rules", action: "Читать правила" }, { number: "02", icon: MessageCircle, title: "Расскажи немного о себе", text: "Заполни заявку на проходку и дождись решения команды.", href: "/applications", action: "Подать заявку" }, { number: "03", icon: Download, title: "Загружайся в приключение", text: "Установи лаунчер с нужной сборкой и заходи после одобрения.", href: "/launcher", action: "Скачать лаунчер" }].map(({ icon: Icon, ...step }) => <article key={step.number}><div><span>{step.number}</span><Icon size={23} /></div><h3>{step.title}</h3><p>{step.text}</p><Link href={step.href}>{step.action} <ArrowUpRight size={16} /></Link></article>)}</div></section>
+    <section className="orbit-section orbit-faq"><div><p className="orbit-eyebrow">ЕЩЁ ПАРА МОМЕНТОВ</p><h2>Перед первым<br /><span>приключением.</span></h2></div><div>{[{ q: "Что значит приватный сервер?", a: "Доступ в мир открывается после одобрения заявки. Так мы знакомимся с новыми игроками и сохраняем атмосферу сообщества." }, { q: "Какая версия игры нужна?", a: "Minecraft 1.21.1. Используй лаунчер SolarMC, чтобы установить сборку сервера." }, { q: "Можно играть с друзьями?", a: "Да! Каждый из друзей подаёт отдельную заявку. После одобрения вы сможете поселиться рядом и играть вместе." }].map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
+    <section className="orbit-community"><Sun size={45} strokeWidth={1.3} /><p className="orbit-eyebrow">ХОРОШИЕ ИСТОРИИ НАЧИНАЮТСЯ С ОБЩЕНИЯ</p><h2>Залетай на <em>огонёк.</em></h2><p>Знакомства, новости и планы на следующий вечер.<br />Наше сообщество живёт и за пределами игры.</p><Link className="orbit-btn" href={siteConfig.links.discord} target="_blank" rel="noopener noreferrer">Наш Discord <ArrowUpRight size={19} /></Link></section>
+  </>;
 }
-
 export function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <GalleryMarquee />
-      <LinksSection />
-    </>
-  );
+  return <div className="orbit-site"><header className="orbit-nav"><div className="orbit-nav-brand"><SiteMenu /><Link href="/" className="orbit-logo" aria-label="SolarMC — главная"><Image src="/logo.png" alt="Solar — логотип с улыбкой вместо О" width={661} height={168} priority className="orbit-brand-image" /><sup>03</sup></Link></div><nav aria-label="Основная навигация"><a href="#world">О сервере</a><Link href="/docs/informaciya/home">Вики <ArrowUpRight size={12} /></Link><Link href="/map">Карта мира</Link><Link href="/launcher">Лаунчер</Link></nav><Link href="/applications" className="orbit-nav-join">Начать играть <ArrowUpRight size={16} /></Link></header><HeroSection /><LinksSection /><footer className="orbit-footer"><Link href="/" className="orbit-logo"><Image src="/logo.png" alt="Solar" width={661} height={168} className="orbit-brand-image" /></Link><span>Свой мир. Своя история. © {new Date().getFullYear()} SolarMC</span><div><Link href="/docs/informaciya/rules">Правила</Link><Link href="/support">Поддержка</Link><Link href={siteConfig.links.telegram} target="_blank" rel="noopener noreferrer">Telegram ↗</Link></div></footer></div>;
 }

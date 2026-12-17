@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-04T13:44:59.840Z",
+  "minecraft": {
+    "online": false,
+    "source": "discord"
+  },
+  "map": {
+    "ok": false,
+    "status": 0
+  },
+  "discordOAuth": {
+    "status": 302,
+    "configured": true
+  }
+}

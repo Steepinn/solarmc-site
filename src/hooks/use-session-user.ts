@@ -15,5 +15,16 @@ export function useSessionUser() {
       .finally(() => setLoading(false));
   }, []);
 
+  const signedIn = Boolean(user);
+  useEffect(() => {
+    if (!signedIn) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void fetch("/api/auth/me", { cache: "no-store" }).catch(() => {});
+      }
+    }, 90_000);
+    return () => window.clearInterval(timer);
+  }, [signedIn]);
+
   return { user, loading };
 }

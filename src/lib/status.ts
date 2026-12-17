@@ -14,9 +14,9 @@ export async function fetchServerStatus(): Promise<ServerStatus> {
 
   if (discord && ping) {
     return {
-      online: ping.online && discord.online,
+      online: ping.online && !discord.maintenance,
       players: {
-        online: Math.max(discord.players.online, ping.players.online),
+        online: ping.online ? ping.players.online : discord.players.online,
         max: ping.players.max || discord.players.max,
         list: discord.players.list?.length
           ? discord.players.list

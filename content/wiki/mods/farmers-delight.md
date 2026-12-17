@@ -162,3 +162,7 @@
 * У океана смотри рецепты Ocean's Delight
 
 Точные супы/рагу — в кастрюле или через `/fdguide`; остальное спроси у Солнышка по названию.
+
+## Руководство автора
+
+[Первые шаги в Farmer’s Delight](https://github.com/vectorwing/FarmersDelight/wiki/Getting-Started)

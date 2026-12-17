@@ -52,10 +52,10 @@ services:
       - key: SOLARDS_API_TOKEN
         sync: false
       - key: MAP_UPSTREAM
-        value: http://26.13.227.132:8100
+        value: http://26.192.166.135:8100
       - key: NEXT_PUBLIC_MAP_URL
-        value: http://26.13.227.132:8100
+        value: http://26.192.166.135:8100
       - key: MINECRAFT_SERVER_IP
-        value: "26.13.227.132"
+        value: "26.224.237.196"
       - key: MINECRAFT_SERVER_PORT
         value: "25813"
