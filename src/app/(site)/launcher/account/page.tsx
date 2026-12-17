@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { launcherRequestQuery, readLauncherRequest } from "@/lib/launcher-website";
 
-export const metadata = { title: "Вход в Solar Launcher", referrer: "no-referrer" };
+export const metadata = { title: "Вход в Solar Launcher", referrer: "strict-origin" };
 
 export default async function LauncherAccountPage({
   searchParams,
