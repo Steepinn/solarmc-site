@@ -2,6 +2,7 @@ import {
   formatShopPrice,
   shopSkillResetItem,
 } from "@/lib/shop-catalog";
+import { launcherBuild } from "@/config/launcher";
 
 /**
  * Готовые ответы «как в чате» — не копипаста вики.
@@ -25,7 +26,7 @@ const SONNE = `**SONNE** — префикс ☀, /hat, /wb, 1 пассивный
 const START = `Короче старт:
 1) [Войди через Discord](/api/auth/discord) на сайте
 2) Открой [заявки](/applications) и подай заявку там
-3) После одобрения скачай [лаунчер](/launcher) (официалка или TLauncher — разные сборки)
+3) После одобрения скачай [Solar Launcher для Windows](/launcher)
 4) Запускай мир только из [лаунчера](/launcher) — лаунчер сам подставит подключение
 5) Зашёл — качай скиллы на **K**
 
@@ -46,30 +47,7 @@ const DYNAMIC_LIGHT = `Да — **динамический свет уже в к
 
 Факел/предмет в руке подсвечивает окружение. Качать отдельно не нужно. Разрешён правилами: [разрешённые моды](/docs/informaciya/rules/allowed-mods).`;
 
-const LAUNCHER_OFFICIAL = `Для **официального Minecraft** (лицензия / Microsoft / Mojang Launcher):
-
-1. Открой [лаунчер](/launcher)
-2. Скачай именно блок **«Официальный Minecraft»** (не TLauncher)
-3. В архиве уже **Java 1.21.1 + Fabric** — ставь эту сборку в официальный клиент по файлам из zip
-4. **Не** мешай с TLauncher-сборкой
-
-Запуск — только из [лаунчера](/launcher). Проходка — [заявки](/applications). Моды: [клиентские моды](/docs/mods/client-mods).`;
-
-const LAUNCHER_TLAUNCHER = `Для **TLauncher**:
-
-1. Открой [лаунчер](/launcher)
-2. Скачай блок **«TLauncher»** (не официальную)
-3. Ставь только эту zip — она под структуру папок TLauncher
-4. Официальную сборку в TLauncher **не** пихай
-
-Запуск — [лаунчер](/launcher), проходка — [заявки](/applications).`;
-
-const LAUNCHER_GENERAL = `На Solar **две разные** клиентские сборки на [лаунчере](/launcher):
-
-• **Официальный Minecraft** (Microsoft/Mojang) → zip «Официальный Minecraft»
-• **TLauncher** → отдельный zip «TLauncher»
-
-Не путай их. Версия: **Java 1.21.1 Fabric**. После установки — вход только через [лаунчер](/launcher), проходка через [заявки](/applications). Гайд: [как начать](/docs/guides/how-to-start).`;
+const LAUNCHER_GENERAL = `Скачай установщик [${launcherBuild.title} для ${launcherBuild.platform}](/launcher), войди в аккаунт Solar и запусти игру. Лаунчер подготовит сборку **Minecraft Java ${launcherBuild.minecraftVersion} Fabric**. Проходка — через [заявки](/applications).`;
 
 const SHIPS = `На Solar корабли — мод **Shippy Ships** (это НЕ Small Ships!).
 
@@ -241,32 +219,8 @@ export function tryFaqAnswer(question: string): FaqHit | null {
     };
   }
 
-  // Лаунчер / официалка / TLauncher — жёсткие факты, без фантазий
   if (
-    /официал|лиценз|mojang|microsoft|офиц\w*\s*(клиент|лаунч|майн)/i.test(q) &&
-    /лаунч|сборк|установ|скач|как|работ|клиент|мод|зайти|играть/i.test(q)
-  ) {
-    return {
-      answer: LAUNCHER_OFFICIAL,
-      sources: [
-        { title: "Лаунчер", href: "/launcher" },
-        { title: "Клиентские моды", href: "/docs/mods/client-mods" },
-      ],
-    };
-  }
-
-  if (/tlauncher|т\s*лаунчер|тлаунчер/i.test(q)) {
-    return {
-      answer: LAUNCHER_TLAUNCHER,
-      sources: [
-        { title: "Лаунчер", href: "/launcher" },
-        { title: "Клиентские моды", href: "/docs/mods/client-mods" },
-      ],
-    };
-  }
-
-  if (
-    /лаунчер|как\s+(скачать|поставить|установить|накатить)\s*(сборк|мод|клиент)|какую\s+сборк|где\s+скачать\s*(сборк|мод|лаунч)/i.test(
+    /лаунчер|launcher|т\s+лаунчер|как\s+(скачать|поставить|установить|накатить)\s*(сборк|мод|клиент)|какую\s+сборк|где\s+скачать\s*(сборк|мод|лаунч)/i.test(
       q,
     )
   ) {

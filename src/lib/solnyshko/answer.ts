@@ -2,6 +2,8 @@ import {
   searchKnowledge,
   type KnowledgeChunk,
 } from "@/lib/solnyshko/knowledge";
+import { launcherBuild, launcherReleasePage } from "@/config/launcher";
+import { getLauncherRelease } from "@/lib/launcher-release";
 import { buildCoreContext } from "@/lib/solnyshko/core-context";
 import { tryFaqAnswer } from "@/lib/solnyshko/faq-answers";
 import {
@@ -254,6 +256,22 @@ export async function answerWithGemini(
   const blocked = checkBlockedQuestion(question, audience);
   if (blocked) return { mode: "wiki", answer: blocked, sources: [] };
 
+  const launcherMention = /лаунч[еэ]р|\blauncher\b|solar\s*setup/i;
+  const asksVersion = /верси|\bversion\b|\blatest\b|\brelease\b|релиз|билд|как.{0,12}обнов|(?:\d+\.){2}\d+/i.test(question);
+  const versionFollowUp =
+    /^(?:а\s+)?(?:какая\s+)?(?:(?:актуальная|последняя)\s+)?версия(?:\s+сейчас)?[?.!]*$/i.test(question) &&
+    launcherMention.test(history.at(-1)?.text ?? "");
+  if ((launcherMention.test(question) && asksVersion) || versionFollowUp) {
+    const release = await getLauncherRelease();
+    return {
+      mode: "wiki",
+      answer: release
+        ? `Актуальная версия **${launcherBuild.title} — ${release.version}** для Windows. [Скачать лаунчер](/launcher). Игра запускается на **Minecraft Java ${launcherBuild.minecraftVersion}**.`
+        : `Сейчас не удалось проверить версию Solar Launcher. Номер версии и установщик есть на [странице релиза](${launcherReleasePage}).`,
+      sources: [{ title: "Релиз Solar Launcher", href: launcherReleasePage }],
+    };
+  }
+
   const faqEarly = tryFaqAnswer(question);
   if (
     faqEarly &&
@@ -290,7 +308,7 @@ export async function answerWithGemini(
   const faqDirect = tryFaqAnswer(question);
   if (
     faqDirect &&
-    /лаунчер|официал|tlauncher|тлаунчер|лиценз|сборк|динамическ|mouse\s*tweak|маус\s*твик|как\s+(начать|зайти)|проходк|заявк|кораб|shippy|\bsonne\b|рас\w*|origin|перерожден|орб|сфер|перепрок|сброс.{0,20}(навык|скилл)|выдач|команд.{0,20}(рас|сфер|орб)|рыбалк|tide|раци|стационар|динамик(?!ическ)|микрофон|антенн|\bрадио\b|пинг|metka|метк|мебел|жител|fdguide|fdbook|виног|vinery|faunus|звер/i.test(
+    /лаунчер|launcher|официал|тлаунчер|лиценз|сборк|динамическ|mouse\s*tweak|маус\s*твик|как\s+(начать|зайти)|проходк|заявк|кораб|shippy|\bsonne\b|рас\w*|origin|перерожден|орб|сфер|перепрок|сброс.{0,20}(навык|скилл)|выдач|команд.{0,20}(рас|сфер|орб)|рыбалк|tide|раци|стационар|динамик(?!ическ)|микрофон|антенн|\bрадио\b|пинг|metka|метк|мебел|жител|fdguide|fdbook|виног|vinery|faunus|звер/i.test(
       question,
     )
   ) {

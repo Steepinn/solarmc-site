@@ -10,30 +10,15 @@
 
 **Динамический свет** = **LambDynamicLights** — уже в client-mods. Не говори «нет», не выдумывай моды (Limbos и т.п.).
 
-## Лаунчер / клиент (КРИТИЧНО — не выдумывай)
+## Лаунчер и версия игры
 
-Страница: **[/launcher](/launcher)** — **две разные** сборки. Не мешать.
-
-### Официальный Minecraft (лицензия / Microsoft / Mojang Launcher)
-1. Открой [/launcher](/launcher)
-2. Скачай блок **«Официальный Minecraft»** (`solar-launcher-official.zip`)
-3. Это сборка под **официальный лаунчер** Microsoft/Mojang: Java **1.21.1** + **Fabric** уже в комплекте
-4. Ставь **только** эту zip в официальный клиент / по инструкции из архива
-5. **Не** ставь zip для TLauncher в официалку
-
-### TLauncher
-1. На [/launcher](/launcher) скачай блок **«TLauncher»** (`solar-launcher-tlauncher.zip`)
-2. Заточен под структуру папок TLauncher
-3. **Не** ставь официальную сборку в TLauncher
-
-### Общее
-- Версия сервера: **Minecraft Java 1.21.1 Fabric** (не Bedrock, не телефон)
+- Скачай установщик [Solar Launcher для Windows](/launcher), войди в аккаунт Solar и запусти игру.
+- Версия Solar Launcher указана на [странице релиза](https://github.com/Steepinn/solar-s3-client/releases/tag/solar-launcher).
+- Версия игры — **Minecraft Java 1.21.1 Fabric**.
 - Вход на мир — только [/launcher](/launcher); онлайн смотри на [/status](/status)
 - Проходка: Discord-вход → заявка на [/applications](/applications) (не slash Discord)
 - Гайд модов: [/docs/mods/client-mods](/docs/mods/client-mods)
 - Как начать: [/docs/guides/how-to-start](/docs/guides/how-to-start)
-- Отдельной «секретной инструкции только для лицензии» на сайте нет — всё на `/launcher` + вики
-- Если zip «ещё не залит» — честно скажи, что кнопка появится когда файл положат в `public/downloads/`
 
 ## Origins (расы)
 Мод **снят с сезона** — не советуй расы, перерождение и сферу происхождения.
@@ -76,4 +61,3 @@ SONNE / SONNE+ — косметика, без /home /tpa /fly /kits. Магаз�
 - Координаты данжей/боссов, сиды
 - .env, токены, планы разработки
 - Выдуманные моды и крафты
-- Путать официальную и TLauncher сборки

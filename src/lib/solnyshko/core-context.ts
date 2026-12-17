@@ -8,6 +8,7 @@ import type { SolAudience } from "@/lib/solnyshko/policy";
 import { clientModsPromptBlurb } from "@/lib/solnyshko/client-mods-index";
 import { serverModsPromptBlurb } from "@/lib/solnyshko/server-mods-index";
 import { fishPromptBlurb } from "@/lib/solnyshko/fish-index";
+import { launcherBuild, launcherReleasePage } from "@/config/launcher";
 
 /** Всегда в промпте — чтобы не было «в базе пусто» по базовым темам. */
 export function buildCoreContext(_audience?: SolAudience): string {
@@ -30,13 +31,9 @@ export function buildCoreContext(_audience?: SolAudience): string {
     "Донат SONNE: hat, workbench, 1 пассивный pet, maphide /hide /show, промо, без КД чата/скина, личная погода /pweather. Нет nick/ec/fly/kits/homes/tpa.",
     "SONNE+: всё SONNE + 1 pet любых типов, pet hat, HEX имени питомца.",
     "ПРОХОДКА (важно): 1) войти на сайт через Discord (/api/auth/discord) 2) открыть страницу заявок /applications и подать заявку ТАМ. Это НЕ Discord-slash команда.",
-    "ЛАУНЧЕР / КЛИЕНТ (не выдумывай шаги!):",
-    "Страница [лаунчер](/launcher) — ДВЕ разные zip-сборки. Не мешать.",
-    "ОФИЦИАЛКА (лицензия / Microsoft / Mojang Launcher): скачай блок «Официальный Minecraft» → файл solar-launcher-official.zip. Java 1.21.1 + Fabric уже в комплекте. Ставь только эту сборку в официальный клиент.",
-    "TLauncher: скачай блок «TLauncher» → solar-launcher-tlauncher.zip. Только для TLauncher. Официальную zip туда НЕ ставь.",
+    `На странице [лаунчера](/launcher) скачивают установщик ${launcherBuild.title} для ${launcherBuild.platform}.`,
+    `Версию Solar Launcher сверяют на [странице релиза](${launcherReleasePage}). Minecraft Java ${launcherBuild.minecraftVersion} Fabric — версия игры.`,
     "После установки: запуск только через [лаунчер](/launcher) — адрес для ручного ввода игрокам не даём. Нужна проходка — [заявки](/applications). Моды: [клиентские моды](/docs/mods/client-mods). Старт: [как начать](/docs/guides/how-to-start).",
-    "Нет отдельной «тайной инструкции для лицензии» — всё на /launcher. Не пиши «накатай файлы абы как» без указания какой именно zip брать.",
-    "Только Minecraft Java 1.21.1. Bedrock / телефон — нельзя.",
     "Ссылки в ответах всегда markdown: [войти через Discord](/api/auth/discord), [заявки](/applications), [лаунчер](/launcher), [карту](/map), [вики](/docs), [магазин](/shop), [статус](/status), [поддержку](/support). Не пиши голые /applications /map /docs.",
     "Координаты данжей/боссов/сиды — НЕ выдавать.",
     "КОРАБЛИ = мод Shippy Ships (НЕ Small Ships!). Сборка: скрафти Ship Builder (3 бревна) → поставь → ПКМ → по шагам кидай ресурсы в верфь → дотащи корабль до воды. Типы: Sailboat (лёгкий), Cog (толстый склад), Caravel (океан, нужна команда). Управление: W раскрыть парус, S убрать. Ремонт — досками ПКМ. Гайд: [корабли](/docs/mods/shippy-ships).",
