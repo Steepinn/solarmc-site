@@ -10,7 +10,7 @@
 
 ### Нужна лицензия?
 
-Сервер с `online-mode=false`: можно зайти по паролю. Лицензия удобнее для скина и безопасности аккаунта.
+Для входа используй [Solar Launcher](/launcher) и подсказки SolarAuth.
 
 ### Как получить проходку?
 
@@ -20,10 +20,9 @@
 
 [/map](/map) (BlueMap). С SONNE можно скрываться с карты: `/hide` / `/show`.
 
-### Скиллы
+### Какие задания сейчас доступны?
 
-* Скиллы (Puffish) — **`K`** ([гайд](/docs/mods/levelz)).
-* Перераспределить очки — **Сфера перепрокачки** из [магазина](/shop): сбрасывает все четыре дерева и возвращает очки.
+[Контракты Bountiful](/docs/mods/questlog) и [игровые гонки](/docs/mods/races).
 
 ### Как смотреть рецепты кухни?
 
@@ -57,12 +56,12 @@
 
 ### Это ванилла?
 
-Почти: ванильный геймплей + скиллы, сезоны, кухня с аддонами, [виноградник](/docs/mods/vinery), рыбалка, [звери](/docs/mods/zveri) (Faunus + утки), данжи, боссы, [артефакты](/docs/mods/artefakty), [эндерит](/docs/mods/enderit), [почта](/docs/mods/pochta), [банкомат](/docs/mods/dengi), [рации](/docs/mods/radio), [пинг](/docs/mods/ping). Vanilla-прогресс (алмазы, Энд) никуда не делся.
+Почти: выживание с сезонами, кухня с аддонами, [виноградник](/docs/mods/vinery), рыбалка, [звери](/docs/mods/zveri) (Faunus + утки), данжи, боссы, [артефакты](/docs/mods/artefakty), [эндерит](/docs/mods/enderit), [почта](/docs/mods/pochta), [банкомат](/docs/mods/dengi), [голосовые группы](/docs/mods/radio), [пинг](/docs/mods/ping). Vanilla-прогресс (алмазы, Энд) никуда не делся.
 
 ### Как говорить на расстоянии / ткнуть точку?
 
 * Рядом — **`V`** ([голос](/docs/server-content/nastroika-golosovogo-chata))
-* Дальше — [рация](/docs/mods/radio) на одной частоте
+* Дальше — [группа Plasmo Voice](/docs/mods/radio)
 * «Сюда смотри» — [пинг](/docs/mods/ping), часто Mouse5 или `/pingwheel config`
 * Свой отряд меток — `/metka create название пароль`, гайд на той же странице
 * Стулья и столы — [мебель](/docs/mods/mebel); новые профессии деревни — [жители](/docs/mods/zhiteli)

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-04T12:52:01.131Z",
-  "digest": "ff2d9008f6e148bce38313d45ab48c598ddbb3461175a09ba0cdb90231ebd401",
+  "updated": "2026-12-17T22:08:20.445Z",
+  "digest": "41c3746e919bb6c1a5b5cc9c1cdfc422b2982eeddfc8f875162248bfc0d1a9c9",
   "packages": [
     {
       "file": "BOMD-1.10.2-1.21.1.jar",
@@ -10,15 +10,6 @@
       "version": "1.10.2-1.21.1",
       "description": "Adds high threat mobs for players to take on.",
       "sha256": "0bacd6867ef89c92307dd811ec6a5584e987ef367ab90a89c9ca2f6901fe5e97"
-    },
-    {
-      "file": "CinematicInteraction-0.1-Fabric-1.21.1.jar",
-      "kind": "mod",
-      "id": "cinematic",
-      "name": "Cinematic Interactions",
-      "version": "0.12.2",
-      "description": "First-person cinematic interactions with crafting tables, furnaces and other workstations.",
-      "sha256": "0d08e45b8432740f4fb9235b7c96ad1c49c64501ae1bf1277783779fb28a9f87"
     },
     {
       "file": "Clumps-fabric-1.21.1-19.0.0.1.jar",
@@ -39,6 +30,24 @@
       "sha256": "a0813d3b342fae016eaad9b11a3f153efba01a2caa1221033adb865c49140f70"
     },
     {
+      "file": "DiagonalFences-v21.1.1-1.21.1-Fabric.jar",
+      "kind": "mod",
+      "id": "diagonalfences",
+      "name": "Diagonal Fences",
+      "version": "21.1.1",
+      "description": "Fences connecting diagonally? Wait. That's illegal.",
+      "sha256": "98431343875ef8b10fb332faa3021faa416aef60fb87943f64d82458aa5f182a"
+    },
+    {
+      "file": "DiagonalWalls-v21.1.2-1.21.1-Fabric.jar",
+      "kind": "mod",
+      "id": "diagonalwalls",
+      "name": "Diagonal Walls",
+      "version": "21.1.2",
+      "description": "The missing diagonal blocks are here! After all these years. Finally, you have them all.",
+      "sha256": "c71379cc4b241c09b698a3a3366ebcdeca06f45cfe106cdd3898e3dab06dee9f"
+    },
+    {
       "file": "DungeonsArise-1.21.1-2.1.68-fabric-release.jar",
       "kind": "mod",
       "id": "dungeons_arise",
@@ -57,13 +66,13 @@
       "sha256": "ef6aef0cc8772ef1660203b1e419f27f5bd70609dc620b5176d95c4ba1ecd36e"
     },
     {
-      "file": "FarmersDelight-1.21.1-3.2.7+refabricated.jar",
+      "file": "FarmersDelight-1.21.1-3.3.6+refabricated-solar-ropefix.1.jar",
       "kind": "mod",
       "id": "farmersdelight",
       "name": "Farmer's Delight",
-      "version": "1.21.1-3.2.7+refabricated",
+      "version": "1.21.1-3.3.6+solar.ropefix.1",
       "description": "A cozy expansion to farming and cooking!",
-      "sha256": "f56c49b896aa1e369ee51c15eaa41296b01f88ec7cf78e4967d1e9f7b40d0975"
+      "sha256": "07d1094830268814930832056b51d0903cee2e215ad4ef97e86fe8bc67083162"
     },
     {
       "file": "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
@@ -93,15 +102,6 @@
       "sha256": "b7a83b326318f9c0885b3d72e133d6875712c932d2c75fdbde47b6499305afe3"
     },
     {
-      "file": "Incantationem-2.0.3+1.21.jar",
-      "kind": "mod",
-      "id": "incantationem",
-      "name": "Incantationem",
-      "version": "2.0.3+1.21",
-      "description": "Adds vanilla+, configurable enchantments",
-      "sha256": "8f64305ec917ff4a696a10b025ef6e5f7e65acd0cca1850b584272f83d2786fc"
-    },
-    {
       "file": "IronChests-2.0.4.jar",
       "kind": "mod",
       "id": "ironchest",
@@ -109,15 +109,6 @@
       "version": "2.0.4",
       "description": "Bigger Chests for Minecraft",
       "sha256": "1829b11371aa462bd3f5f7416fd5460fd2cd8642631921ae17bcd713a3476f54"
-    },
-    {
-      "file": "PassiveSkillTree-Fabric-1.21.1-0.7.6+c-solar-arclight.jar",
-      "kind": "mod",
-      "id": "skilltree",
-      "name": "Passive Skill Tree",
-      "version": "0.7.6+c",
-      "description": "Adds passive skill tree with player class system",
-      "sha256": "89522d3d2f51edd3ee7c17a78afbcf7fe333c115f265bd9903f52d503fb28f69"
     },
     {
       "file": "Ping-Wheel-1.12.2-fabric-1.21.1.jar",
@@ -129,6 +120,15 @@
       "sha256": "9ba63ca5f33c86d0ce3aec2b04fafcc2fbcb8e705e46a7be20ff66382331c3e3"
     },
     {
+      "file": "PuzzlesLib-v21.1.15-1.21.1-Fabric.jar",
+      "kind": "mod",
+      "id": "puzzleslib",
+      "name": "Puzzles Lib",
+      "version": "21.1.15",
+      "description": "Why's it called Puzzles you ask? That's the puzzle!",
+      "sha256": "75b6d7dee0c49d8c5b9bc395cf54fc11806da862498e2bd97a5b6c94c49073e9"
+    },
+    {
       "file": "Quick Skin - Fabric - 1.21.1-4.0.0.jar",
       "kind": "mod",
       "id": "quickskin",
@@ -136,6 +136,33 @@
       "version": "4.0.0",
       "description": "Change, preview, and synchronize local skins, capes, and CPM models in-game across Fabric, Forge, and NeoForge.",
       "sha256": "5ac58432aaa0a0bbd6271c1a2ecb5ca23970027080fdb06f6c02055a471eeb42"
+    },
+    {
+      "file": "SPPearl-1.0.0.jar",
+      "kind": "mod",
+      "id": "sppearl",
+      "name": "SPPearl",
+      "version": "1.0.0",
+      "description": "Dispenser pearls teleport the player who loaded them.",
+      "sha256": "d586e726dbd88afab7c43bb48c0faaef971d8c2ce2ef15c33f5c0f8f0597767f"
+    },
+    {
+      "file": "SPdrug-mod-1.9.16-solar-ropefix.1.jar",
+      "kind": "mod",
+      "id": "spdrug",
+      "name": "Workshop",
+      "version": "1.9.16+solar.ropefix.1",
+      "description": "Underground lab: genetics, curing, reactor synthesis, purity and tolerance. SteepStudio / Steepin.",
+      "sha256": "3679716e378b5cf05a63e51c9540b0c88c0cea715aee4ee711516401c55d9f40"
+    },
+    {
+      "file": "SPshop-1.0.11.jar",
+      "kind": "mod",
+      "id": "spshop",
+      "name": "SPshop",
+      "version": "1.0.11",
+      "description": "",
+      "sha256": "6479b4587660b274ee23369ec66826ea254dee4c7b152658069376d1fa030531"
     },
     {
       "file": "SereneSeasons-fabric-1.21.1-10.1.0.1.jar",
@@ -156,6 +183,15 @@
       "sha256": "a9ade3f9d2dbd229c3d679c20c5bff7b49b11ad5bdae18281003ca1bf717ad1c"
     },
     {
+      "file": "VisualWorkbench-v21.1.1-1.21.1-Fabric.jar",
+      "kind": "mod",
+      "id": "visualworkbench",
+      "name": "Visual Workbench",
+      "version": "21.1.1",
+      "description": "Items stay inside crafting tables and are also rendered on top. It's really fancy!",
+      "sha256": "198e9b3e7a86718354319dadeb26df71cd4d55163f21b826baeb4ccafff54a1d"
+    },
+    {
       "file": "YungsApi-1.21.1-Fabric-5.1.6.jar",
       "kind": "mod",
       "id": "yungsapi",
@@ -165,6 +201,15 @@
       "sha256": "36fb903a1ebcf1511745be2da9e5144f1d2465bff7a5c17beffd347399acd1ba"
     },
     {
+      "file": "YungsBetterDesertTemples-1.21.1-Fabric-4.1.5.jar",
+      "kind": "mod",
+      "id": "betterdeserttemples",
+      "name": "YUNG's Better Desert Temples",
+      "version": "1.21.1-Fabric-4.1.5",
+      "description": "A complete redesign of Minecraft's desert temples!",
+      "sha256": "2bb73eef278c277657b27f72d2fa1d917a17c14052bf526a2ba175f6e9a63012"
+    },
+    {
       "file": "YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar",
       "kind": "mod",
       "id": "betterdungeons",
@@ -172,6 +217,24 @@
       "version": "1.21.1-Fabric-5.1.4",
       "description": "A complete redesign of Minecraft's dungeons!",
       "sha256": "69fe7d93afa1803d7658df3f861213f8255f68d4e976d66ddce66fba08d120bc"
+    },
+    {
+      "file": "YungsBetterJungleTemples-1.21.1-Fabric-3.1.2.jar",
+      "kind": "mod",
+      "id": "betterjungletemples",
+      "name": "YUNG's Better Jungle Temples",
+      "version": "1.21.1-Fabric-3.1.2",
+      "description": "A complete redesign of Minecraft's Jungle Temples!",
+      "sha256": "8b6ac004345da935b5b9bcb70624f4a3197411f9420d6459a302524f8dea42dc"
+    },
+    {
+      "file": "YungsBetterMineshafts-1.21.1-Fabric-5.1.1.jar",
+      "kind": "mod",
+      "id": "bettermineshafts",
+      "name": "YUNG's Better Mineshafts",
+      "version": "1.21.1-Fabric-5.1.1",
+      "description": "The long-awaited and much-needed abandoned mineshaft overhaul!",
+      "sha256": "27949f5bae0afeff457711a5b42482be301b76bc8b1136f1120f848489bb5fa6"
     },
     {
       "file": "YungsBetterNetherFortresses-1.21.1-Fabric-3.1.5.jar",
@@ -210,13 +273,13 @@
       "sha256": "b71ac8714192ba70a40ffcd894291375703d844204c8f4cf057452af093a1579"
     },
     {
-      "file": "amendments-fabric-1.21-2.1.7.jar",
+      "file": "amendments-fabric-1.21-2.1.7-solar.1.jar",
       "kind": "mod",
       "id": "amendments",
       "name": "Amendments",
-      "version": "1.21-2.1.7",
+      "version": "2.1.7-solar.1",
       "description": "Many tweaks to Vanilla Blocks",
-      "sha256": "1db7750238c389c9f04f0266240c8795b9301b2455c27328d9ebbb4320ca890a"
+      "sha256": "6d88c578a76088f8beac689f4a8fe01fc3038d054f0911aa0625470bd3bdbdbe"
     },
     {
       "file": "another_furniture-fabric-4.0.2.jar",
@@ -264,6 +327,25 @@
       "sha256": "d5755346bcb4364a543ea732a0280faf1895ff6e31db152a22b8bc7f5f8fd592"
     },
     {
+      "file": "bclib-21.0.13.jar",
+      "kind": "mod",
+      "id": "bclib",
+      "name": "BCLib",
+      "version": "21.0.13",
+      "description": "A library for BetterX team mods",
+      "sha256": "c1507799e31b55264197431f1b6139650303b430093c89bb0a2d9901740b5a7c"
+    },
+    {
+      "file": "better-end-21.0.12.jar",
+      "kind": "mod",
+      "id": "better-end-21.0.12",
+      "name": "better-end-21.0.12.jar",
+      "version": "—",
+      "description": "",
+      "sha256": "cf223e4d391ba3a0dfd0684c7ce1568bd0bf924c8d50558486c02717a1d7f0f1",
+      "warning": "Метаданные не удалось прочитать"
+    },
+    {
       "file": "bookshelf-fabric-1.21.1-21.1.8.jar",
       "kind": "mod",
       "id": "bookshelf",
@@ -271,6 +353,15 @@
       "version": "21.1.8",
       "description": "Bookshelf is a library mod that provides code, frameworks, and utilities for other mods. Many mods make use of Bookshelf and are powered by its code.",
       "sha256": "07d18fb41a829baff9b3aca0bc2b2a821ad3ea2bf474fe81be9132b4d9d987ae"
+    },
+    {
+      "file": "bountiful-fabric-8.0.0-beta.2-solar.2.jar",
+      "kind": "mod",
+      "id": "bountiful",
+      "name": "Bountiful",
+      "version": "8.0.0-beta.2-solar.2",
+      "description": "Bountiful adds bounty boards to the world.",
+      "sha256": "43aff3b201287636deeacad68d906e7474b518026cfd2f5e95277b63a6c4d258"
     },
     {
       "file": "cardinal-components-api-6.1.3.jar",
@@ -282,6 +373,24 @@
       "sha256": "302a8a4bc2e34cbffaf61af75ab5de47c06bfa159436665870ae61092b0f69a2"
     },
     {
+      "file": "chalk-chars-1.0.1.jar",
+      "kind": "mod",
+      "id": "chalk_chars",
+      "name": "Chalk: Chars",
+      "version": "1.0.1",
+      "description": "Adds letters, numbers and punctuation symbols to Chalk",
+      "sha256": "a3c930da65953d4567c8ebf97bb55943dc6129d90419fb2ae10a39810a251f7b"
+    },
+    {
+      "file": "chalk-fabric-1.21.1-2.0.0.jar",
+      "kind": "mod",
+      "id": "chalk",
+      "name": "Chalk",
+      "version": "2.0.0",
+      "description": "Leave the mark.",
+      "sha256": "79f74fd4bc2710eb15c15ecb54bdc79f99d6d0c6beba9b0a2a4dd9c0adfcf09b"
+    },
+    {
       "file": "cloth-config-15.0.140-fabric.jar",
       "kind": "mod",
       "id": "cloth-config",
@@ -289,6 +398,24 @@
       "version": "15.0.140",
       "description": "An API for config screens.",
       "sha256": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f"
+    },
+    {
+      "file": "clumpyfart-1.0.5-solar-pranks.1.jar",
+      "kind": "mod",
+      "id": "clumpyfart",
+      "name": "ClumpyFart",
+      "version": "1.0.5+solar.pranks.1",
+      "description": "SOLAR pranks only: fart, poop, gas attacks and diarrhea. Extra content disabled; saved registry IDs retained.",
+      "sha256": "42b3a6941eb289c73faabdf40e20a564751bffdcfc6a73670ee09354b1b1b934"
+    },
+    {
+      "file": "collective-1.21.1-8.58.jar",
+      "kind": "mod",
+      "id": "collective",
+      "name": "Collective",
+      "version": "8.58",
+      "description": "Collective is a shared library with common code for all of Serilum's mods.",
+      "sha256": "a8e42eac6642861afee8cffdbef74c8b6813bc5cbec378061199c6a41a07cd0e"
     },
     {
       "file": "common-networking-fabric-1.0.21-1.21.1.jar",
@@ -300,22 +427,40 @@
       "sha256": "87dc5bc3fe57b7e0f88cea0e9a05b414cedcf2fcf0276758ef9ca7e3fb3d462b"
     },
     {
-      "file": "connectiblechains-2.5.7+1.21.1.jar",
+      "file": "connectiblechains-2.5.7+1.21.1-solar-ropefix.1.jar",
       "kind": "mod",
       "id": "connectiblechains",
       "name": "Connectible Chains",
-      "version": "2.5.7+1.21.1",
+      "version": "2.5.7+solar.ropefix.1",
       "description": "Connect your fences with a decorative chain!",
-      "sha256": "f2b98b471212fbef4d5ec4b3c26bb5b3c6f0a8d0db21f6993831a45a2f917754"
+      "sha256": "6ad249157745492e0e2e702580350a978cebb96d7b6dea9048412160912b957c"
     },
     {
-      "file": "display-delight-1.6.1-mc1.21.1.jar",
+      "file": "copperagebackport-fabric-1.21.1-0.1.5.1-pre.jar",
       "kind": "mod",
-      "id": "displaydelight",
-      "name": "Display Delight [Fabric]",
-      "version": "1.6.1-mc1.21.1",
-      "description": "Allows to place every food item in Farmer's Delight in 3D",
-      "sha256": "884ba595356bb6cbd500e3e8adb37ddb07d3f86c056545fdc9f1e1a27c4d375c"
+      "id": "copperagebackport",
+      "name": "Copper Age Backport",
+      "version": "0.1.5.1-pre",
+      "description": "Bringing the Copper Golem to modern Minecraft versions.",
+      "sha256": "3fc87334b95f673d70e14ca3019694f819716206329b80cb048cb7e5538dd262"
+    },
+    {
+      "file": "diegesis-fabric-1.21.1-1.0.0-beta.4.jar",
+      "kind": "mod",
+      "id": "diegesis",
+      "name": "Diegesis",
+      "version": "1.0.0-beta.4",
+      "description": "Library for in-world block interfaces: the camera moves to the block and players work with its 3D parts directly, without a GUI.",
+      "sha256": "6538e9bf7b0c0365cc798297a808f604dd891c1ab9840356da919352d37dcd86"
+    },
+    {
+      "file": "doubledoors-1.21.1-7.5.jar",
+      "kind": "mod",
+      "id": "doubledoors",
+      "name": "Double Doors",
+      "version": "7.5",
+      "description": "Adds the ability for identical double doors, trapdoors and fence gates to be opened simultaneously via click or pressure plates and buttons.",
+      "sha256": "378216c5b294d66975c8e1cbe01bb814af0f61426e9d3e515f535810a20e08e5"
     },
     {
       "file": "emotecraft-for-MC1.21.1-2.4.12-fabric.jar",
@@ -325,6 +470,15 @@
       "version": "2.4.12",
       "description": "Play emotes in Minecraft\nOpen the menu to setup your fast-choose wheel\n\nYou can add custom emotes, and you can play these even if nobody else has them\n\nSpecial thanks:\nKale Ko for creating emotes and help in the UI design\nOrsond for inspiring me and providing CollarMC\nArchitectury for the Forge build tools",
       "sha256": "633a77711f650dbf0bd071a43c086b7946d6e117b28ac1a414d038ea7b339f7c"
+    },
+    {
+      "file": "enchantments-plus-fabric-1.2.4+1.21.1-solar.jar",
+      "kind": "mod",
+      "id": "enchantmentsplus",
+      "name": "Enchantments Plus",
+      "version": "1.2.4+1.21.1",
+      "description": "Adds additional enchantments to the game!",
+      "sha256": "0a187d9d4eade61f0d2a8b4f78398d78035804fdc8d619d6a8afdadce6dc0472"
     },
     {
       "file": "enderitemod-fabric-1.6.2-1.21.1.jar",
@@ -397,6 +551,24 @@
       "version": "4.9.2",
       "description": "GeckoLib is an animation engine for Minecraft Mods, with support for complex 3D keyframe-based animations, 30+ easings, concurrent animation support, sound and particle keyframes, event keyframes, and more.",
       "sha256": "cf1c16f4238127460f2dda7c3a17fd73577f733d753d8d205751436e660adad6"
+    },
+    {
+      "file": "handson_delight-fabric-1.21.1-1.1.0.jar",
+      "kind": "mod",
+      "id": "handson_delight",
+      "name": "Hands-On Delight",
+      "version": "1.1.0",
+      "description": "Cook in Farmer's Delight with your hands: its menus become interactive in-world stations.",
+      "sha256": "7e56f4e4a6e2fc7181edefc836e6adf33ab6fdec07ab009184dd077c142ca9ff"
+    },
+    {
+      "file": "kambrik-fabric-8.0.0-beta.2.jar",
+      "kind": "mod",
+      "id": "kambrik",
+      "name": "Kambrik",
+      "version": "8.0.0-beta.2",
+      "description": "A Light-weight Kotlin Library Mod!",
+      "sha256": "2a9acf610fed31b4a766ea746d7a5c0bf579632bedde3846108e00bc3bcc8c5b"
     },
     {
       "file": "krypton-0.2.8.jar",
@@ -498,6 +670,15 @@
       "sha256": "04ffcf502f1da495869571b7b08844e023518a728de9169e71f6aea8dbb68612"
     },
     {
+      "file": "plasmovoice-fabric-1.21.1-2.1.17.jar",
+      "kind": "mod",
+      "id": "plasmovoice",
+      "name": "Plasmo Voice",
+      "version": "2.1.17",
+      "description": "A proximity voice chat mod with audio positioning and lots of features",
+      "sha256": "46e1a4ae51786457712991ba05bf573e2d11331aeadb63b7d108839def022a2b"
+    },
+    {
       "file": "player-animation-lib-fabric-2.0.4+1.21.1.jar",
       "kind": "mod",
       "id": "playeranimator",
@@ -516,13 +697,40 @@
       "sha256": "d6d639078aecb72770f287d8253e4634114e2536ac9a2ad6ec5f442eb27dd07f"
     },
     {
-      "file": "pumpkin_pie_delight-1.0.2+1.21.jar",
+      "file": "pv-addon-groups-1.1.1.jar",
       "kind": "mod",
-      "id": "pumpkin_pie",
-      "name": "Pumpkin Pie Delight",
-      "version": "1.0.2+1.21",
-      "description": "A Farmer's Delight addon that makes pumpkin pies placeable and sliceable",
-      "sha256": "d451d5255eb01c5c493f563af79c44fb96f67d2fdc5ccc6c085e9218089375bf"
+      "id": "pv-addon-groups",
+      "name": "pv-addon-groups",
+      "version": "1.1.1",
+      "description": "",
+      "sha256": "35f303b4ac2dc73b6f67d3502eaee2b8702d021ed3f865525f747ba502cad770"
+    },
+    {
+      "file": "pv-addon-sculk-1.1.0.jar",
+      "kind": "mod",
+      "id": "pv-addon-sculk",
+      "name": "pv-addon-sculk",
+      "version": "1.1.0",
+      "description": "",
+      "sha256": "6e3c195c976be29d20e37ea3e8dcb489342c813e84e9c3561b39cfe0a543228f"
+    },
+    {
+      "file": "pv-addon-spectator-1.1.0.jar",
+      "kind": "mod",
+      "id": "pv-addon-spectator",
+      "name": "pv-addon-spectator",
+      "version": "1.1.0",
+      "description": "",
+      "sha256": "64703efc3e8521a915fd1e840e522852f15aaccacaf202fc77c7c0229c646fda"
+    },
+    {
+      "file": "pv-addon-whisper-1.1.0.jar",
+      "kind": "mod",
+      "id": "pv-addon-whisper",
+      "name": "pv-addon-whisper",
+      "version": "1.1.0",
+      "description": "",
+      "sha256": "02c8a6fe440da237a04ba1bb48c61b0b364650f76f358d00be778c45951b6002"
     },
     {
       "file": "ranged_weapon_api-fabric-2.3.3+1.21.1.jar",
@@ -532,6 +740,15 @@
       "version": "2.3.3+1.21.1",
       "description": "Allows creating bows and crossbows, with just a few line of code",
       "sha256": "a1421c0c4f037a495a40d95f417dd92f4763211ef74f6f789bd9f778be7e5f35"
+    },
+    {
+      "file": "redstonepen-1.21.1-fabric-1.11.43-solar.1.jar",
+      "kind": "mod",
+      "id": "redstonepen",
+      "name": "Redstone Pen",
+      "version": "1.11.43-solar.1",
+      "description": "Adds a pen to draw detailed Redstone tracks, as well as Redstone relays, and the Redstone Logic Controller.",
+      "sha256": "04bfb74b4b1bb28ee51f6c1a2b4ec0a8029e52684fd4dda97b19ec86bbb656e3"
     },
     {
       "file": "resourcefulconfig-fabric-1.21-3.0.11.jar",
@@ -552,6 +769,15 @@
       "sha256": "93064c5aff85bf5e6385470f311fd1c7de172f58b02fefb1d2920db76f8cd8b5"
     },
     {
+      "file": "scholar-fabric-1.21.1-1.2.11.jar",
+      "kind": "mod",
+      "id": "scholar",
+      "name": "Scholar",
+      "version": "1.2.11",
+      "description": "Book improvements: two-page view, easy formatting, lectern editing, colored books, reading animation, QOL-features and more.",
+      "sha256": "3a2095e5493ce8eb2d05320f4fe21606c93ef91223508beab1691bfbd764c4bd"
+    },
+    {
       "file": "shippy-ships-1.0.8-FABRIC-MC-1.21.1.jar",
       "kind": "mod",
       "id": "shippy-ships",
@@ -561,13 +787,13 @@
       "sha256": "6553dbe70207ad532b97865dd6e1c329f6d92d88e014aaaede3d232bd1abaaf1"
     },
     {
-      "file": "simpleradio-fabric-1.21.1-4.4.7.9.jar",
+      "file": "snappy_leaf_decay-0.2.0-1.21.1-fabric.jar",
       "kind": "mod",
-      "id": "simpleradio",
-      "name": "Simple Radio",
-      "version": "1.21.1-4.4.7.9",
-      "description": "Adds a simple radio item for the Simple Voice Chat mod!",
-      "sha256": "9bea79558e9c2fb0aeddbeb04f75fa76b395466662daefa1ff7bb13bf63be052"
+      "id": "snappy_leaf_decay",
+      "name": "Popping Leaves",
+      "version": "0.2.0+1.21.1-fabric",
+      "description": "Cut a tree and its leaves pop away in a fast wave: each leaf squashes out in a spray of pixel chips instead of lingering for a minute.",
+      "sha256": "d20e051a53c98de8ac004c39d94f48b8875a8acdeb51c95c62d315cb96d73e83"
     },
     {
       "file": "solar-bumblezone-7.16.0-1.21.1-fabric.jar",
@@ -588,13 +814,22 @@
       "sha256": "157a0c278287712b4e3b1f1c8c8fb93f5b015ba66ab7453ab1a3bed0f2d143eb"
     },
     {
-      "file": "solarauth-1.1.0.jar",
+      "file": "solarauth-1.1.8.jar",
       "kind": "mod",
       "id": "solarauth",
       "name": "Solar Auth",
-      "version": "1.1.0",
+      "version": "1.1.8",
       "description": "SOLAR login and registration UI for offline servers",
-      "sha256": "5b7ba8750a8e3e8886dff65f35f84e71ba2490bedb7939e3f107bc3c5a274dcb"
+      "sha256": "9a4a77b014c39f3b103946e8072f32a6e3e99096e76575e3c680ac4d30319148"
+    },
+    {
+      "file": "solarblackmarket-1.1.7.jar",
+      "kind": "mod",
+      "id": "solarblackmarket",
+      "name": "Solar Black Market",
+      "version": "1.1.7",
+      "description": "",
+      "sha256": "405e0add4d4020a2712a05be1d74278a2c93d33fd5fdb31079ea69ffa1b979d7"
     },
     {
       "file": "solarbrbcompat-1.0.6.jar",
@@ -606,40 +841,58 @@
       "sha256": "21492870ebc7e119c07f3edfa3444a4dca8547e7e187a76c3a1a187e07f2018a"
     },
     {
-      "file": "solarcosmetics-1.4.7.jar",
+      "file": "solarcosmetics-1.4.10.jar",
       "kind": "mod",
       "id": "solarcosmetics",
       "name": "SOLAR Cosmetics",
-      "version": "1.4.7",
+      "version": "1.4.10",
       "description": "Server-owned Solar Points shop and synchronized player accessories",
-      "sha256": "dc955a4db435c136390b87d696e95d9226928664c5195f02db5a2e2312f6f2b8"
+      "sha256": "7d21a5ac6a961c82027046618e11fb05de92af6baa4e5b06390384cd4bdc1da5"
     },
     {
-      "file": "solardiary-1.3.10.jar",
+      "file": "solardiary-1.3.18.jar",
       "kind": "mod",
       "id": "solardiary",
       "name": "Solar Diary",
-      "version": "1.3.10",
+      "version": "1.3.18",
       "description": "TAB book — online players",
-      "sha256": "9a8f88debc2d21e726aaaf92b9a326a1b2465043ee8d7bd0ffd621d60a96c33f"
+      "sha256": "cb3243a0858aaa58785dd91cb17380ebc0ab64fb5fa4dd60f8f62c0f810f76cc"
     },
     {
-      "file": "solardiary-1.3.9.jar",
+      "file": "solardiscs-1.0.7.jar",
       "kind": "mod",
-      "id": "solardiary",
-      "name": "Solar Diary",
-      "version": "1.3.9",
-      "description": "TAB book — online players",
-      "sha256": "2c790ff6940ea8abcd8f6e7bd2786f18e72adeb46fb86d7affbff06527f8b6af"
+      "id": "solardiscs",
+      "name": "Solar Discs",
+      "version": "1.0.7",
+      "description": "",
+      "sha256": "1988541c22eef0ed673c570da66bb0b0143a6036356e0a2965c8bb0f1539842c"
     },
     {
-      "file": "solarhub-1.4.9.jar",
+      "file": "solardoubledoors-1.0.1.jar",
+      "kind": "mod",
+      "id": "solardoubledoors",
+      "name": "SOLAR Double Doors",
+      "version": "1.0.1",
+      "description": "",
+      "sha256": "66fef3da5329458452e03ca7ddafe26b796aa4dfa2145e70fb98169d0b1dee6b"
+    },
+    {
+      "file": "solarfoodcompat-1.0.0.jar",
+      "kind": "mod",
+      "id": "solarfoodcompat",
+      "name": "SOLAR Food Compatibility",
+      "version": "1.0.0",
+      "description": "",
+      "sha256": "126799c310db93fe6097f175e391a697cfd663fa4d4b5e6e2b02ae6fd028697a"
+    },
+    {
+      "file": "solarhub-1.4.30.jar",
       "kind": "mod",
       "id": "solarhub",
       "name": "SOLAR Hub",
-      "version": "1.4.9",
+      "version": "1.4.30",
       "description": "Unified HUD and menu for voice and Quick Skin settings",
-      "sha256": "3821e63f4c9eff0c1d9aa0fcb9cbe098eb7cb22d17ba90b66c6f51337851749b"
+      "sha256": "100824e7b7239dc7e9acfa25b95596338a91f8ffa9cc7e977168cbf0bb6fb051"
     },
     {
       "file": "solartideocean-1.0.1.jar",
@@ -649,6 +902,15 @@
       "version": "1.0.1",
       "description": "Boosts Tide fish schools in ocean and river biomes",
       "sha256": "b54994a9cda84727c0e8816a3d37a980887806564c1e2725f54e71b6f51ed6e8"
+    },
+    {
+      "file": "solarvoicemobs-1.0.0.jar",
+      "kind": "mod",
+      "id": "solarvoicemobs",
+      "name": "Solar Voice Mobs",
+      "version": "1.0.0",
+      "description": "",
+      "sha256": "ba936555ef79968b3b23703a51ea6f7981086dd0427a770f720db97e689935be"
     },
     {
       "file": "spark-1.10.109-fabric.jar",
@@ -705,24 +967,6 @@
       "sha256": "d37167aaefec9d4c7cdef2db3029a7b9f2dbcac155ad799a6fc41efe08cbcbc4"
     },
     {
-      "file": "vcinteraction-fabric-1.21.1-1.0.8.jar",
-      "kind": "mod",
-      "id": "vcinteraction",
-      "name": "Voice Chat Interaction",
-      "version": "1.21.1-1.0.8",
-      "description": "Voice Chat Interaction",
-      "sha256": "692ff228cdd397e5690f09881704b6c11e655b609dd0b17fc0a99846dc232a24"
-    },
-    {
-      "file": "voicechat-fabric-1.21.1-2.6.12.jar",
-      "kind": "mod",
-      "id": "voicechat",
-      "name": "Simple Voice Chat",
-      "version": "1.21.1-2.6.12",
-      "description": "A working voice chat in Minecraft!",
-      "sha256": "24950f92c4afdcbd39f1421320d9daa2261c074589885a41e88b8944462fc29a"
-    },
-    {
       "file": "waterframes-FABRIC-mc1.21.1-v2.1.22.jar",
       "kind": "mod",
       "id": "waterframes",
@@ -750,13 +994,22 @@
       "sha256": "e60f274d66309909d4fb7cb610df4a31aed76b15fd4f37aad79461abcc82ba20"
     },
     {
-      "file": "wiretap-1.3.0+1.21.1.fabric.jar",
+      "file": "worldweaver-21.0.13.jar",
       "kind": "mod",
-      "id": "wiretap",
-      "name": "Wiretap",
-      "version": "1.3.0+1.21.1.fabric",
-      "description": "Wiretap",
-      "sha256": "2ce5b02933792b7e8decebb87a4e794d3a98db1ca310be50dceab6d48c93c586"
+      "id": "wover",
+      "name": "WorldWeaver",
+      "version": "21.0.13",
+      "description": "Unleash your world-building potential with WorldWeaver, a Minecraft utility mod for Fabric, simplifying tasks and enhancing the possibilities of data-driven world generation.",
+      "sha256": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d"
+    },
+    {
+      "file": "BerryLight-1.0.0-arclight.jar",
+      "kind": "plugin",
+      "id": "BerryLight",
+      "name": "BerryLight",
+      "version": "1.0.0-arclight",
+      "description": "Настраиваемые эффекты для сладких и светящихся ягод",
+      "sha256": "694ac0ad9cfeb83be2af4e20e41f71faf7a0b6adc7cc1a7c600f6ee257b9c09b"
     },
     {
       "file": "BreweryX-3.6.4.jar",
@@ -831,6 +1084,15 @@
       "sha256": "49e6ddebad01dc71e54e010ddea3d9a82823afcc2f98845bcae500c00d9759a6"
     },
     {
+      "file": "EasyArmorStands-2.7.1.jar",
+      "kind": "plugin",
+      "id": "EasyArmorStands",
+      "name": "EasyArmorStands",
+      "version": "2.7.1",
+      "description": "",
+      "sha256": "f9892fd7f265552bcd656c3d81d6d5f2c25fe15511bb34eb945d7d335963cb52"
+    },
+    {
       "file": "EssentialsX-2.22.0-dev+94-63e7c4d.jar",
       "kind": "plugin",
       "id": "Essentials",
@@ -867,6 +1129,15 @@
       "sha256": "8e1308285dbe3a61c630bceb80abcc191a91890ae0bd7b405e8e5cee3447abb6"
     },
     {
+      "file": "InteractionVisualizer-2026.1.1.0.jar",
+      "kind": "plugin",
+      "id": "InteractionVisualizer",
+      "name": "InteractionVisualizer",
+      "version": "2026.1.1.0",
+      "description": "Makes function blocks better",
+      "sha256": "8b6594a16b4867d7fd22f43a86385f2bfb3cd8749eda0ebb8d4526f01a7730d8"
+    },
+    {
       "file": "InvBackup-1.0-SNAPSHOT.jar",
       "kind": "plugin",
       "id": "InvBackup",
@@ -874,6 +1145,15 @@
       "version": "1.0-SNAPSHOT",
       "description": "",
       "sha256": "2ad714b7995b693a862d993189e3696bbb188c16a3dd4153260a37bcb0ea9409"
+    },
+    {
+      "file": "InvSee++-0.31.22.jar",
+      "kind": "plugin",
+      "id": "InvSeePlusPlus",
+      "name": "InvSeePlusPlus",
+      "version": "0.31.22",
+      "description": "A plugin to view and manipulate players' inventories.",
+      "sha256": "b010ca6d9c75e5b9ffa26ceae52926509b083a7655e8867d28790fa14759f43d"
     },
     {
       "file": "LuckPerms-Bukkit-5.5.36.jar",
@@ -903,6 +1183,15 @@
       "sha256": "2cb6fb0dd7e6f5867bca9bfa3f03751d6d89d6b949e8b6d3740507b55ae6a9c0"
     },
     {
+      "file": "SPPirate-1.0.3.jar",
+      "kind": "plugin",
+      "id": "SPPirate",
+      "name": "SPPirate",
+      "version": "1.0.3",
+      "description": "",
+      "sha256": "7551364620d7c2345dab53cc8f1192b19c6f9aab480eba2be14f120204e449a2"
+    },
+    {
       "file": "SPReferal-1.1.1.jar",
       "kind": "plugin",
       "id": "SPReferal",
@@ -930,6 +1219,15 @@
       "sha256": "6069b7f70abf1f902817a08b100d99264606281353a5be5c8ea4b252cafc79ea"
     },
     {
+      "file": "SPknockout-1.2.6-solar.jar",
+      "kind": "plugin",
+      "id": "SPknockout",
+      "name": "SPknockout",
+      "version": "1.2.6-solar",
+      "description": "Нокаут, спасение, самоподъём и админ-команда",
+      "sha256": "1b1d3efde91b037b8b071aa5fc0741a92ef1c19aa604a221bce428133903a8ef"
+    },
+    {
       "file": "SPmagnifying-1.2.19.jar",
       "kind": "plugin",
       "id": "SPmagnifying",
@@ -939,22 +1237,13 @@
       "sha256": "86ff833e4e7ab4764d5cd9fd34eeb6817fb2caec35836929e67897a215520432"
     },
     {
-      "file": "SPsolards-1.2.42.jar",
+      "file": "SPsolards-1.2.53.jar",
       "kind": "plugin",
       "id": "SPSolards",
       "name": "SPSolards",
-      "version": "1.2.42",
+      "version": "1.2.52",
       "description": "Discord привязка, роль, подтверждение входа, статус, консоль в канале.",
-      "sha256": "65b4e4831b848cf4f5c89e47003325c29ff71f0f46825ec3cce1b93a788a73dc"
-    },
-    {
-      "file": "SPsolards-1.2.43.jar",
-      "kind": "plugin",
-      "id": "SPSolards",
-      "name": "SPSolards",
-      "version": "1.2.43",
-      "description": "Discord привязка, роль, подтверждение входа, статус, консоль в канале.",
-      "sha256": "e9846c5805b634a7ede2855277fa4c841024aea50fdf2a2afec6ae4f29349136"
+      "sha256": "3602c249b9682fa7936355096518895aac902771758af9de8c564353d48447cb"
     },
     {
       "file": "SPvillager-1.4.1.jar",
@@ -966,6 +1255,15 @@
       "sha256": "63de4320b11138027298f4bb9e2f39582079621859c497b138592365db820c06"
     },
     {
+      "file": "SPwortex-1.2.6-arclight.jar",
+      "kind": "plugin",
+      "id": "SPwortex",
+      "name": "SPwortex",
+      "version": "1.2.6-arclight",
+      "description": "Вортекс (деморган) — изоляция нарушителей, таймер только онлайн",
+      "sha256": "586f482984461fa9ec70de6acbe01004350e338c452c8f3c9a2485d43f406436"
+    },
+    {
       "file": "SeasonStart-1.0.20.jar",
       "kind": "plugin",
       "id": "SeasonStart",
@@ -975,22 +1273,13 @@
       "sha256": "d1d63e5bbb6780c5f416d857ed4d50371aa426ca48360a2078d967e8254f5040"
     },
     {
-      "file": "SimpleAutoSort-1.0.1.jar",
-      "kind": "plugin",
-      "id": "AutoSort",
-      "name": "AutoSort",
-      "version": "1.0.0",
-      "description": "Auto-sort chest contents plugin for Minecraft",
-      "sha256": "d494bc0145bf1e32d137ee7dd7932a54d1edc5b9feff9b693cb8bd599783dd78"
-    },
-    {
       "file": "SkinsRestorer.jar",
       "kind": "plugin",
       "id": "SkinsRestorer",
       "name": "SkinsRestorer",
-      "version": "15.12.6",
+      "version": "15.12.7",
       "description": "Ability to restore/change skins on servers!",
-      "sha256": "a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c"
+      "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3"
     },
     {
       "file": "SolarAdvChat-1.0.3.jar",
@@ -1000,15 +1289,6 @@
       "version": "1.0.1",
       "description": "Achievements in gChat style — nickname + star with hover",
       "sha256": "370d8f35ce44c6079f324bac9e1a8c0f99ef0fddbc3ce678c08773ac88d42886"
-    },
-    {
-      "file": "SolarBgm-1.1.0.jar",
-      "kind": "plugin",
-      "id": "SolarBgm",
-      "name": "SolarBgm",
-      "version": "1.1.0",
-      "description": "Auth theme + sleep lullaby via Simple Voice Chat",
-      "sha256": "9f986023cb05a9fffc55734021c073db694de3a1e16d182f5bd11b4ea4bdcb91"
     },
     {
       "file": "SolarConfigGuard-1.0.0.jar",
@@ -1047,22 +1327,31 @@
       "sha256": "5d6efff2dbd28f22ccc502a47f52b41db2befb7c9f35392dfa7acf8dbcebc208"
     },
     {
-      "file": "SolarPingGroups-1.0.1.jar",
+      "file": "SolarRaces-1.2.1.jar",
       "kind": "plugin",
-      "id": "SolarPingGroups",
-      "name": "SolarPingGroups",
-      "version": "1.0.1",
-      "description": "Группы меток Ping Wheel с паролем",
-      "sha256": "5244e24c111e2814519d610c88a16705e26634876accfe42e9d19bda361ede13"
+      "id": "SolarRaces",
+      "name": "SolarRaces",
+      "version": "1.2.1",
+      "description": "",
+      "sha256": "05a2fe003d2a19c0cf1cbb16f31dc17f5632510b589eeba7d10b5f2ad706a25c"
     },
     {
-      "file": "SolarRest-1.2.6.jar",
+      "file": "SolarRest-1.2.8.jar",
       "kind": "plugin",
       "id": "SolarRest",
       "name": "SolarRest",
-      "version": "1.2.6",
+      "version": "1.2.8",
       "description": "AFK-кик, дневной отдых в кровати и защита лёжа",
-      "sha256": "2ace964955296b31c09d4c7dd8403c25bc6ec42180e438fa9b3fbd1d462e922c"
+      "sha256": "5222e6b495f28d3b741776f5f9793b6d189c2bf0ce23e3723fbae41c82c69716"
+    },
+    {
+      "file": "SolarTroll-1.0.1.jar",
+      "kind": "plugin",
+      "id": "SolarTroll",
+      "name": "SolarTroll",
+      "version": "1.0.1",
+      "description": "",
+      "sha256": "01eb5191c584d748888b5031e5e169f0f9a8d7f2497a362dc38b4bafceb86f50"
     },
     {
       "file": "TAB v5.5.0.jar",
@@ -1072,6 +1361,15 @@
       "version": "5.5.0",
       "description": "An all-in-one solution that works",
       "sha256": "829e7ec22bc41069d93b53479a8fe4a335a579c9c5b37a4cf140da176aea65f6"
+    },
+    {
+      "file": "TrollV4-4.5.31.jar",
+      "kind": "plugin",
+      "id": "TrollV4",
+      "name": "TrollV4",
+      "version": "4.5.31",
+      "description": "",
+      "sha256": "d295bdb0b5ee0e29f5d864fb391f604e8b8e5e82a25256c59787657510ca1b2c"
     },
     {
       "file": "UltimateAutoRestart-2026.05.jar",
@@ -1119,15 +1417,6 @@
       "sha256": "a31e6cfbae08da882d46b2fc3c40927784ab17f70dbe4feb5d07557dc45d65a1"
     },
     {
-      "file": "fast-leaf-decay-2.0.0.jar",
-      "kind": "plugin",
-      "id": "fast-leaf-decay",
-      "name": "fast-leaf-decay",
-      "version": "2.0.0",
-      "description": "",
-      "sha256": "ca7be2e288cc11de6888c572783710cd422ba75c58570d5e8bdc58081fbd969d"
-    },
-    {
       "file": "gChat-2.7.1.jar",
       "kind": "plugin",
       "id": "gChat",
@@ -1155,15 +1444,6 @@
       "sha256": "b45ab95b298d4f02d252d5d6714c6d5aca49353678c98aec81cfa0b67c8f11fa"
     },
     {
-      "file": "grimac-bukkit-2.3.74.jar",
-      "kind": "plugin",
-      "id": "GrimAC",
-      "name": "GrimAC",
-      "version": "2.3.74",
-      "description": "Libre simulation anticheat designed for 26.3 with 1.8–26.3 support,\\",
-      "sha256": "3ac71c0b6ef8ab586c1dd3ab4c0b3254394ef39d048e4985efb2898b9fef628c"
-    },
-    {
       "file": "images-2.5.9.jar",
       "kind": "plugin",
       "id": "Images",
@@ -1189,15 +1469,6 @@
       "version": "5.2.1",
       "description": "",
       "sha256": "7e8a39886663649bd00cba7d2d76f5725625b8cc083112f8d3990a331134c7a4"
-    },
-    {
-      "file": "voicechat-bukkit-2.6.12.jar",
-      "kind": "plugin",
-      "id": "voicechat",
-      "name": "voicechat",
-      "version": "2.6.12",
-      "description": "A working voice chat in Minecraft",
-      "sha256": "366a2b6c66158a4be274e70267cd145486a0754527a5abb04cab5005119ffffc"
     },
     {
       "file": "worldedit-bukkit-7.3.10-beta-01.jar",

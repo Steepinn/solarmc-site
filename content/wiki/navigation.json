@@ -3,7 +3,7 @@
     "title": "Информация",
     "items": [
       {
-        "title": "Введение",
+        "title": "Вики SolarMC",
         "href": "/docs/informaciya/home"
       },
       {
@@ -52,7 +52,7 @@
         "href": "/docs/mods/solar-rest"
       },
       {
-        "title": "Новые зачарования",
+        "title": "Зачарования",
         "href": "/docs/mods/incantationem"
       },
       {
@@ -90,7 +90,7 @@
     "title": "Что есть на сервере",
     "items": [
       {
-        "title": "Клиент",
+        "title": "Лаунчер и сборка",
         "href": "/docs/mods/client-mods"
       },
       {
@@ -98,12 +98,12 @@
         "href": "/docs/mods/solarauth-diary"
       },
       {
-        "title": "Скиллы",
-        "href": "/docs/mods/levelz"
+        "title": "Контракты Bountiful",
+        "href": "/docs/mods/questlog"
       },
       {
-        "title": "Квесты",
-        "href": "/docs/mods/questlog"
+        "title": "Игровые гонки",
+        "href": "/docs/mods/races"
       },
       {
         "title": "Сезоны",
@@ -154,7 +154,7 @@
         "href": "/docs/mods/dengi"
       },
       {
-        "title": "Рации",
+        "title": "Голосовые группы",
         "href": "/docs/mods/radio"
       },
       {

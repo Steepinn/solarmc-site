@@ -63,13 +63,8 @@ function sync() {
   const seen = new Map();
   for (const p of packages) { const key = `${p.kind}:${p.id}`; seen.set(key,[...(seen.get(key)||[]),p]); }
   const duplicates = [...seen.values()].filter(list=>list.length>1);
-  const before = new Map((previous?.packages || []).map(p => [`${p.kind}:${p.id}:${p.file}`,p]));
-  const after = new Set(packages.map(p=>`${p.kind}:${p.id}:${p.file}`));
-  const added = packages.filter(p=>!before.has(`${p.kind}:${p.id}:${p.file}`));
-  const removed = (previous?.packages||[]).filter(p=>!after.has(`${p.kind}:${p.id}:${p.file}`));
-  let md = `# Актуальная сборка сервера\n\nСнимок обновлён: **${updated.slice(0,10)}** (UTC).\n\nКаталог автоматически формируется из JAR в папках сервера. Он подтверждает наличие файлов, а не успешную загрузку модов или доступность каждой команды. Отложенные обновления и архивы не входят в снимок.\n\n## Что нового\n\n`;
-  md += previous ? `${added.length ? "Добавлены или обновлены файлы: " + added.map(p=>`**${escape(p.name)} ${escape(p.version)}**`).join(", ") + "." : "Новых файлов нет."}\n\n${removed.length ? "Удалены из папок: " + removed.map(p=>escape(p.name)).join(", ") + ".\n\n" : ""}` : "Первый снимок текущего состава. Последующие синхронизации показывают изменения относительно предыдущего снимка.\n\n";
-  md += "## Новые возможности Solar\n\n- [Меню Solar, игроки и репутация](/docs/mods/solar-hub)\n- [Украшения, плащи и Solar Points](/docs/mods/solar-cosmetics)\n- [Отдых и восстановление здоровья](/docs/mods/solar-rest)\n- [Зачарования Incantationem](/docs/mods/incantationem)\n\n";
+  let md = `# Актуальная сборка сервера\n\nСнимок обновлён: **${updated.slice(0,10)}** (UTC).\n\nКаталог автоматически формируется из JAR в папках сервера. Он подтверждает наличие файлов, а не успешную загрузку модов или доступность каждой команды. Отложенные обновления и архивы не входят в снимок.\n\n## Игровые возможности\n\n`;
+  md += "- [Контракты Bountiful](/docs/mods/questlog) и [игровые гонки](/docs/mods/races)\n- [Голосовой чат Plasmo Voice](/docs/server-content/nastroika-golosovogo-chata)\n- [Запись пластинок](/docs/guides/gaid-po-plastinkam)\n- [Меню Solar](/docs/mods/solar-hub) и [косметика](/docs/mods/solar-cosmetics)\n\n";
   if (duplicates.length) md += "## Повторяющиеся пакеты\n\nВ папках найдены несколько файлов с одним идентификатором. Какой из них загружен, нужно сверять с журналом сервера.\n\n" + duplicates.map(list=>`- **${escape(list[0].name)}**: ${list.map(p=>`\`${escape(p.file)}\``).join(", ")}`).join("\n") + "\n\n";
   for (const [kind,title] of [["mod","Моды"],["plugin","Плагины"]]) {
     const list=packages.filter(p=>p.kind===kind);
