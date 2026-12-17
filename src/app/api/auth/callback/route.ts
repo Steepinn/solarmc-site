@@ -14,13 +14,36 @@ import {
   parseLauncherState,
 } from "@/lib/launcher-auth";
 
+import {
+  LAUNCHER_OAUTH_COOKIE, LAUNCHER_OAUTH_PREFIX, LAUNCHER_WEBSITE_PATH,
+  launcherRequestQuery, readLauncherRequest,
+} from "@/lib/launcher-website";
+
 export async function GET(req: NextRequest) {
   const origin = getPublicOriginFromRequest(req);
   const code = req.nextUrl.searchParams.get("code");
   const error = req.nextUrl.searchParams.get("error");
-  const launcherDevice = parseLauncherState(req.nextUrl.searchParams.get("state"));
+  const state = req.nextUrl.searchParams.get("state");
+  const launcherDevice = parseLauncherState(state);
+  let websiteReturn: string | undefined;
+  if (state?.startsWith(LAUNCHER_OAUTH_PREFIX)) {
+    const [nonce, challenge, port] = req.cookies.get(LAUNCHER_OAUTH_COOKIE)?.value.split(".") ?? [];
+    if (!nonce || state !== LAUNCHER_OAUTH_PREFIX + nonce || !challenge || !port) {
+      return NextResponse.redirect(`${origin}${LAUNCHER_WEBSITE_PATH}`);
+    }
+    const request = readLauncherRequest(new URLSearchParams({ challenge, port }));
+    if (!request) return NextResponse.redirect(`${origin}${LAUNCHER_WEBSITE_PATH}`);
+    websiteReturn = `${origin}${LAUNCHER_WEBSITE_PATH}?${launcherRequestQuery(request)}`;
+  }
+
+  const websiteError = () => {
+    const res = NextResponse.redirect(`${websiteReturn}&error=discord`);
+    res.cookies.delete(LAUNCHER_OAUTH_COOKIE);
+    return res;
+  };
 
   if (error || !code) {
+    if (websiteReturn) return websiteError();
     if (launcherDevice) {
       await failLauncherDevice(launcherDevice, error ?? "no_code");
       return NextResponse.redirect(`${origin}/launcher/done?ok=0&error=${error ?? "no_code"}`);
@@ -35,6 +58,7 @@ export async function GET(req: NextRequest) {
   const redirectUri = getDiscordRedirectUri(origin);
 
   if (!clientId || !clientSecret) {
+    if (websiteReturn) return websiteError();
     if (launcherDevice) {
       await failLauncherDevice(launcherDevice, "oauth_not_configured");
       return NextResponse.redirect(`${origin}/launcher/done?ok=0&error=oauth_not_configured`);
@@ -55,6 +79,7 @@ export async function GET(req: NextRequest) {
   });
 
   if (!tokenRes.ok) {
+    if (websiteReturn) return websiteError();
     if (launcherDevice) {
       await failLauncherDevice(launcherDevice, "token_failed");
       return NextResponse.redirect(`${origin}/launcher/done?ok=0&error=token_failed`);
@@ -69,6 +94,7 @@ export async function GET(req: NextRequest) {
   });
 
   if (!userRes.ok) {
+    if (websiteReturn) return websiteError();
     if (launcherDevice) {
       await failLauncherDevice(launcherDevice, "user_failed");
       return NextResponse.redirect(`${origin}/launcher/done?ok=0&error=user_failed`);
@@ -102,6 +128,7 @@ export async function GET(req: NextRequest) {
 
   const { isUserBlocked } = await import("@/lib/site-blocks");
   if (await isUserBlocked(sessionUser.discordId)) {
+    if (websiteReturn) return websiteError();
     if (launcherDevice) {
       await failLauncherDevice(launcherDevice, "blocked");
       return NextResponse.redirect(`${origin}/launcher/done?ok=0&error=blocked`);
@@ -133,6 +160,12 @@ export async function GET(req: NextRequest) {
     }
     await completeLauncherDevice(launcherDevice, sessionUser, nick);
     return finish(`${origin}/launcher/done?ok=1&nick=${encodeURIComponent(nick)}`);
+  }
+
+  if (websiteReturn) {
+    const res = finish(websiteReturn);
+    res.cookies.delete(LAUNCHER_OAUTH_COOKIE);
+    return res;
   }
 
   const to = profilePath({
