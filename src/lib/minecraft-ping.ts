@@ -1,4 +1,3 @@
-import { pingMinecraftDirect } from "./minecraft-direct";
 import { serverConfig } from "./bot-config";
 import type { ServerStatus } from "./types";
 
@@ -9,9 +8,6 @@ type McStatusResponse = {
 };
 
 export async function fetchMinecraftPing(): Promise<ServerStatus | null> {
-  if (/^26\./.test(serverConfig.ip)) {
-    return pingMinecraftDirect(serverConfig.ip, serverConfig.port);
-  }
   const host = `${serverConfig.ip}:${serverConfig.port}`;
   const url = `https://api.mcstatus.io/v2/status/java/${encodeURIComponent(host)}`;
 

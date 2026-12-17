@@ -1,9 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { clearSessionCookie } from "@/lib/auth";
 
-export async function POST() {
+export async function POST(req: NextRequest) {
   await clearSessionCookie();
-  return new NextResponse(null, { status: 303, headers: { Location: "/" } });
+  return NextResponse.redirect(new URL("/", req.url));
 }
 
-export const GET = POST;
+export async function GET(req: NextRequest) {
+  await clearSessionCookie();
+  return NextResponse.redirect(new URL("/", req.url));
+}

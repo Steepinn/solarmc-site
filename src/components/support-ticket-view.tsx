@@ -194,12 +194,6 @@ export function SupportTicketView({
               </a>
             ) : null}
           </div>
-          <div className="mt-2 space-y-1 text-sm">
-            {ticket.reportedPlayer && <p>Жалоба на игрока <strong>{ticket.reportedPlayer}</strong></p>}
-            {ticket.rulePoint && <p>Пункт правил — {ticket.rulePoint}</p>}
-            {ticket.incidentAt && <p>Время происшествия — {ticket.incidentAt}</p>}
-            {ticket.evidenceUrls?.map((url, i) => <a key={url} href={url} target="_blank" rel="noreferrer" className="mr-3 text-solar-gold underline">Доказательство {i + 1}</a>)}
-          </div>
         </header>
 
         <div

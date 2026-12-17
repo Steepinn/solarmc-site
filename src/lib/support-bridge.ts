@@ -153,9 +153,9 @@ export async function closeSupportDiscordChannel(
     /* канал мог уже пропасть */
   }
   try {
-    if (!(await deleteSupportChannel(ticket.discordChannelId))) return ticket;
+    await deleteSupportChannel(ticket.discordChannelId);
   } catch {
-    return ticket;
+    /* ignore */
   }
   return (await setSupportTicketChannel(ticket.id, null)) ?? ticket;
 }

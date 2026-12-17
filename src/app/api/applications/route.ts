@@ -1,4 +1,3 @@
-import { syncDiscordIntake } from "@/lib/discord-intake";
 import { NextRequest, NextResponse } from "next/server";
 import {
   attachApplicationTicket,
@@ -11,7 +10,6 @@ import { isGuildMember, notifyApplicationTicket } from "@/lib/discord-bot";
 import { getEnrichedSession } from "@/lib/auth";
 
 export async function GET() {
-  await syncDiscordIntake();
   const apps = await getPassApplications();
   const publicApps = apps.map((app) => ({
     id: app.id,

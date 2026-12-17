@@ -1,4 +1,3 @@
-import { syncDiscordIntake } from "@/lib/discord-intake";
 import { NextRequest, NextResponse } from "next/server";
 import { getEnrichedSession } from "@/lib/auth";
 import { isGuildMember, notifySupportTicket } from "@/lib/discord-bot";
@@ -31,7 +30,6 @@ export async function GET() {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  await syncDiscordIntake();
   if (session.isAdmin) {
     const tickets = await getSupportTickets();
     return NextResponse.json({ tickets });

@@ -1,4 +1,3 @@
-import { syncDiscordIntake } from "@/lib/discord-intake";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getApplicationById,
@@ -37,7 +36,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
 
-  await syncDiscordIntake();
   let app = applicationId ? await getApplicationById(applicationId) : null;
   if (!app && discordId) {
     app = await getPendingApplicationByDiscordId(discordId);

@@ -120,16 +120,3 @@ export function slugify(name: string) {
     .slice(0, 48);
   return latin || randomUUID().slice(0, 8);
 }
-
-export async function updateCity(id: string, details: Pick<City, "name" | "description" | "law">) {
-  const cities = await readCities();
-  const city = cities.find((entry) => entry.id === id);
-  if (!city) return;
-  Object.assign(city, details);
-  await writeCities(cities);
-}
-
-export async function deleteCity(id: string) {
-  const cities = await readCities();
-  await writeCities(cities.filter((city) => city.id !== id));
-}

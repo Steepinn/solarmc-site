@@ -1,4 +1,3 @@
-import { syncDiscordIntake } from "@/lib/discord-intake";
 import { redirect } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { AdminDashboard } from "@/components/admin-dashboard";
@@ -13,7 +12,6 @@ export default async function AdminPage() {
   if (!session) redirect("/auth/discord");
   if (!session.isAdmin) redirect("/profile");
 
-  await syncDiscordIntake();
   const [apps, support] = await Promise.all([
     getPassApplications(),
     getSupportTickets(),
@@ -21,10 +19,9 @@ export default async function AdminPage() {
 
   return (
     <PageShell
-      title="За кулисами Solar"
-      eyebrow="Команда проекта"
-      className="solar-admin-page"
-      description="Всё, что помогает заботиться о мире и его игроках. Заявки, обращения и управление — в одном месте."
+      title="Админ-панель"
+      eyebrow="Staff"
+      description="Обзор, заявки, тикеты, пользователи, ачивки, роли и рассылки."
     >
       <AdminDashboard initialApps={apps} initialSupport={support} />
     </PageShell>

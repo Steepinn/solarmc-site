@@ -174,20 +174,13 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     }
   }
 
-  if (ticket.status === status) {
-    const result = status === "closed" ? await closeSupportDiscordChannel(ticket, session.username) : ticket;
-    return NextResponse.json({ ticket: result });
-  }
-
   const updated = await updateSupportTicketStatus(
     id,
     status,
     session.username,
   );
 
-  if (!updated) return NextResponse.json({ error: "not_found" }, { status: 404 });
-
-  if (status === "closed") {
+  if (updated && status === "closed") {
     const closed = await closeSupportDiscordChannel(updated, session.username);
     if (session.isAdmin) {
       await createNotification({
@@ -223,7 +216,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     }
     return NextResponse.json({ ticket: closed });
   }
-  if (status === "open" && ticket.status === "closed") {
+  if (updated && status === "open" && ticket.status === "closed") {
     const reopened = await reopenSupportDiscordChannel(updated);
     return NextResponse.json({ ticket: reopened });
   }

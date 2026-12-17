@@ -79,7 +79,6 @@ export async function createSupportTicket(input: {
   discordId: string;
   discordUsername: string;
   discordAvatar?: string;
-  discordChannelId?: string;
   mcNick?: string;
   category: SupportTicketCategory;
   subject: string;
@@ -106,7 +105,6 @@ export async function createSupportTicket(input: {
     discordId: input.discordId,
     discordUsername: input.discordUsername,
     discordAvatar: input.discordAvatar,
-    discordChannelId: input.discordChannelId,
     mcNick: input.mcNick,
     category: input.category,
     subject: input.subject.trim(),
